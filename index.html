@@ -1,0 +1,2485 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" class="no-js">
+<head><script data-tmly-media-guard="1">(function(){"use strict";
+var T=window.__tmly||(window.__tmly=(function(){
+var o={},n=String(window.name||"");
+if(n.slice(0,5)==="tmly:"){n.slice(5).split("&").forEach(function(kv){
+var i=kv.indexOf("=");if(i>0){o[kv.slice(0,i)]=kv.slice(i+1)}})}
+return o})());
+if(T.presentation!=="preview"){return}
+var K="tmly:media-muted:"+String(location.pathname).replace(/[^/]*$/,"");
+var muted=false;try{muted=localStorage.getItem(K)==="1"}catch(e){}
+var gestured=false;
+["pointerdown","mousedown","keydown","touchstart"].forEach(function(t){
+document.addEventListener(t,function(){gestured=true},{capture:true,passive:true})});
+function remember(m){muted=m;try{m?localStorage.setItem(K,"1"):localStorage.removeItem(K)}catch(e){}}
+function announcePaused(el){try{el.dispatchEvent(new Event("pause"))}catch(e){}}
+function harden(el){
+el.autoplay=false;el.removeAttribute("autoplay");
+if(el.getAttribute("preload")==="auto"){el.setAttribute("preload","none")}
+if(muted){el.muted=true}
+if(!gestured&&!el.paused){try{el.pause()}catch(e){}}}
+var play=HTMLMediaElement.prototype.play;
+HTMLMediaElement.prototype.play=function(){
+if(!gestured){announcePaused(this);
+return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
+if(muted){remember(false);this.muted=false}
+return play.apply(this,arguments)};
+var acProtos=[];
+function guardAC(n){
+var N=window[n];if(!N||!N.prototype){return}
+if(acProtos.indexOf(N.prototype)<0){acProtos.push(N.prototype);
+var res=N.prototype.resume;
+if(typeof res==="function"){N.prototype.resume=function(){
+if(!gestured){return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
+if(muted){remember(false)}
+return res.apply(this,arguments)}}}
+var W=function(o){var c=arguments.length?new N(o):new N();
+if(!gestured){try{c.suspend()}catch(e){}}return c};
+W.prototype=N.prototype;try{window[n]=W}catch(e){}}
+guardAC("AudioContext");guardAC("webkitAudioContext");
+document.addEventListener("play",function(e){
+var el=e.target;if(el instanceof HTMLMediaElement&&!gestured){try{el.pause()}catch(err){}}},true);
+document.addEventListener("pause",function(e){
+if(e.target instanceof HTMLMediaElement&&gestured){remember(true)}},true);
+document.addEventListener("volumechange",function(e){
+var el=e.target;if(el instanceof HTMLMediaElement&&gestured){remember(el.muted||el.volume===0)}},true);
+function sweep(n){if(n&&n.querySelectorAll){var l=n.querySelectorAll("audio,video");
+for(var i=0;i<l.length;i++){harden(l[i])}}}
+new MutationObserver(function(rs){for(var i=0;i<rs.length;i++){var a=rs[i].addedNodes;
+for(var j=0;j<a.length;j++){var n=a[j];
+if(n instanceof HTMLMediaElement){harden(n)}else{sweep(n)}}}})
+.observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener("DOMContentLoaded",function(){sweep(document)});
+sweep(document)})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tenuta Rossi Vini – A family-owned Tuscan winery crafting exceptional Brunello di Montalcino, Barolo and Chianti Classico since 1887. Vineyard tours, luxury wine club, direct sales and limited releases." />
+  <meta name="keywords" content="Italian wine, luxury wine, Tuscany winery, Brunello di Montalcino, Barolo, Chianti Classico, vineyard tours, wine tasting, Tenuta Rossi, Italian wine club, fine wine" />
+  <meta name="author" content="Tenuta Rossi Vini" />
+  <meta name="theme-color" content="#111111" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Tenuta Rossi Vini – Where Passion Meets the Pour" />
+  <meta property="og:description" content="Five generations of Tuscan heritage. Hand-crafted wines, exclusive releases and vineyard experiences since 1887." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/hero-splash.jpg" />
+  <title>Tenuta Rossi Vini – Where Passion Meets the Pour</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23790222'/><text x='50' y='66' font-size='44' text-anchor='middle' fill='%23C8A96A' font-family='Georgia'>T</text></svg>" />
+
+  <!-- Google Fonts: Cormorant Garamond (serif) · Montserrat (sans) · Great Vibes (script) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <!-- Structured data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Winery",
+    "name": "Tenuta Rossi Vini",
+    "foundingDate": "1887",
+    "description": "Family-owned Tuscan winery crafting Brunello di Montalcino, Barolo and Chianti Classico since 1887.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Via del Colle 24",
+      "addressLocality": "Montalcino",
+      "addressRegion": "Tuscany",
+      "postalCode": "53024",
+      "addressCountry": "IT"
+    },
+    "telephone": "+39 0577 848000",
+    "servesCuisine": "Italian Wine",
+    "priceRange": "€28 - €295"
+  }
+  </script>
+
+  <style>
+    /* ===== DARK CINEMATIC LUXURY DESIGN SYSTEM (v3) ===== */
+    :root {
+      --bg:           #111111;   /* main page background — charcoal, moody */
+      --bg-soft:      #171717;   /* soft raised surface */
+      --bg-card:      #1C1A18;   /* card surface (warm charcoal) */
+      --bg-deep:      #0B0B0B;   /* deepest bands */
+      --burgundy:     #790222;   /* primary — wine burgundy */
+      --burgundy-dk:  #4A0115;   /* deep press */
+      --burgundy-lt:  #9A1F38;
+      --ivory:        #F8F5F2;   /* ivory white — product surfaces, contrast panels */
+      --ivory-card:   #FBF9F5;   /* light surface variant */
+      --ivory-dk:     #EDE8E0;
+      --gold:         #C9A227;   /* luxury gold accent */
+      --gold-lt:      #E8C96A;   /* metallic light */
+      --gold-dk:      #A9841C;   /* deep gold */
+      --charcoal:     #111111;   /* signature button fill / text on light */
+      --text:         #FAFAFA;   /* warm white body text */
+      --warm-gray:    #B9B3AA;   /* muted secondary text (AA on dark) */
+      --font-serif:   'Cormorant Garamond', Georgia, serif;
+      --font-sans:    'Montserrat', 'Helvetica Neue', sans-serif;
+      --font-script:  'Great Vibes', cursive;
+      --transition:   0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+      --shadow-sm:    0 2px 14px rgba(0, 0, 0, 0.45);
+      --shadow-md:    0 14px 44px rgba(0, 0, 0, 0.55);
+      --shadow-lg:    0 28px 80px rgba(0, 0, 0, 0.7);
+      --gold-line:    1px solid rgba(201, 162, 39, 0.45);
+      --gold-grad:    linear-gradient(100deg, #A9841C 0%, #E8C96A 28%, #C9A227 52%, #F4E3A8 74%, #A9841C 100%);
+      --hex-burgundy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 0l24 14v28L28 56 4 42V14z' fill='none' stroke='%23C9A227' stroke-opacity='0.16' stroke-width='1'/%3E%3Cpath d='M28 44l24 14v28L28 100 4 86V58z' fill='none' stroke='%23C9A227' stroke-opacity='0.16' stroke-width='1'/%3E%3C/svg%3E");
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.75;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ===== ACCESSIBILITY: visible focus ===== */
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+    ::selection { background: var(--burgundy); color: var(--ivory); }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 500; line-height: 1.15; color: var(--text); }
+    h1 { font-size: clamp(2.6rem, 6vw, 5.2rem); }
+    h2 { font-size: clamp(2rem, 4vw, 3.1rem); }
+    h3 { font-size: clamp(1.35rem, 2.4vw, 1.9rem); }
+    .script-label {
+      font-family: var(--font-script);
+      color: var(--gold);
+      font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+      font-weight: 400;
+      line-height: 1.2;
+      display: inline-block;
+    }
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      font-weight: 500;
+      display: inline-block;
+    }
+    /* Metallic gold gradient text for special headings */
+    .gold-text {
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ===== SECTION HEADINGS ===== */
+    .section { padding: clamp(4.5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 4rem); position: relative; }
+    .section-head { text-align: center; max-width: 760px; margin: 0 auto clamp(2.8rem, 6vw, 4.5rem); }
+    .section-head .script-label { display: block; margin-bottom: 0.4rem; }
+    .section-head h2 { margin: 0.35rem 0 0.9rem; }
+    .section-head p { color: var(--warm-gray); font-size: 1.02rem; margin-top: 1.1rem; }
+    /* Gold divider with diamond + hex motif */
+    .gold-divider {
+      width: 140px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto;
+      position: relative;
+    }
+    .gold-divider::before {
+      content: ""; position: absolute; top: -4px; left: 50%; transform: translateX(-50%) rotate(45deg);
+      width: 9px; height: 9px; background: var(--bg);
+      border: 1px solid var(--gold);
+    }
+    .gold-divider::after {
+      content: ""; position: absolute; top: -2px; left: 50%; transform: translateX(-50%);
+      width: 14px; height: 4px; background: var(--bg);
+      border-left: 1px solid var(--gold); border-right: 1px solid var(--gold);
+    }
+    .hex-divider {
+      display: flex; align-items: center; justify-content: center; gap: 0.8rem;
+      margin: 0 auto 1.4rem;
+    }
+    .hex-divider::before, .hex-divider::after {
+      content: ""; width: 56px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .hex-divider::after { background: linear-gradient(90deg, var(--gold), transparent); }
+    .hex-divider span {
+      width: 12px; height: 12px; background: var(--bg);
+      border: 1px solid var(--gold); transform: rotate(30deg);
+    }
+
+    /* ===== SIGNATURE BUTTONS (light-black + metallic gold outline) ===== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+      padding: 0.95rem 2.1rem;
+      font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.24em; text-transform: uppercase;
+      border-radius: 2px;
+      transition: all var(--transition);
+      position: relative;
+      background: #171717;
+      color: var(--ivory);
+      border: 1px solid var(--gold);
+      box-shadow: inset 0 0 0 1px rgba(232, 201, 106, 0.12), 0 0 0 1px rgba(201, 162, 39, 0.25);
+      background-image: linear-gradient(180deg, #202020 0%, #141414 100%);
+    }
+    .btn::after {
+      content: ""; position: absolute; inset: 0; border-radius: 2px;
+      background: linear-gradient(120deg, transparent 30%, rgba(232,201,106,0.22) 50%, transparent 70%);
+      background-size: 250% 100%;
+      background-position: 120% 0;
+      opacity: 0; transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+    .btn:hover {
+      border-color: var(--gold-lt);
+      box-shadow: inset 0 0 0 1px rgba(232, 201, 106, 0.25), 0 0 22px rgba(201, 162, 39, 0.45), 0 0 60px rgba(201, 162, 39, 0.18);
+      transform: translateY(-2px);
+      color: var(--gold-lt);
+    }
+    .btn:hover::after { opacity: 1; background-position: -20% 0; animation: goldSheen 0.9s ease forwards; }
+    @keyframes goldSheen { 0% { background-position: 120% 0; } 100% { background-position: -20% 0; } }
+    .btn-burgundy { background: var(--burgundy); border-color: var(--burgundy); color: var(--ivory); box-shadow: 0 0 0 1px rgba(201,162,39,0.35); background-image: linear-gradient(180deg, #8B0F2C 0%, #5E011A 100%); }
+    .btn-burgundy:hover { background: var(--burgundy-lt); border-color: var(--gold); color: var(--ivory); box-shadow: 0 0 18px rgba(201,162,39,0.4), 0 0 50px rgba(121,2,34,0.5); }
+    .btn-gold { background: linear-gradient(180deg, #E8C96A 0%, #C9A227 55%, #A9841C 100%); border-color: #E8C96A; color: #1A1205; font-weight: 600; box-shadow: 0 0 0 1px rgba(232,201,106,0.3), 0 6px 24px rgba(201,162,39,0.25); }
+    .btn-gold:hover { color: #0F0B03; box-shadow: 0 0 26px rgba(232,201,106,0.55), 0 8px 30px rgba(201,162,39,0.3); background: linear-gradient(180deg, #F4E3A8 0%, #D9B63F 55%, #B98F20 100%); }
+    .btn-outline { border: 1px solid var(--gold); color: var(--gold); background: transparent; box-shadow: none; background-image: none; }
+    .btn-outline:hover { background: rgba(201, 162, 39, 0.12); color: var(--gold-lt); }
+    .btn-outline-light { border: 1px solid rgba(248, 245, 242, 0.6); color: var(--ivory); background: transparent; box-shadow: none; background-image: none; }
+    .btn-outline-light:hover { background: rgba(248, 245, 242, 0.1); color: var(--ivory); border-color: var(--ivory); box-shadow: 0 0 18px rgba(248,245,242,0.25); }
+
+    /* ===== LOADING SCREEN (TRV monogram on charcoal) ===== */
+    #loader {
+      position: fixed; inset: 0; z-index: 2000;
+      background: #0B0B0B;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+    .loader-ring {
+      width: 132px; height: 132px; border-radius: 50%;
+      border: 1px solid rgba(201, 162, 39, 0.45);
+      display: flex; align-items: center; justify-content: center;
+      animation: loaderPulse 2.4s ease-in-out infinite;
+      position: relative;
+      background: radial-gradient(circle at 50% 45%, rgba(201,162,39,0.1), transparent 70%);
+    }
+    .loader-ring::before {
+      content: ""; position: absolute; inset: 8px; border-radius: 50%;
+      border: 1px dashed rgba(201, 162, 39, 0.35);
+      animation: loaderSpin 14s linear infinite;
+    }
+    .loader-ring span {
+      font-family: var(--font-serif); font-size: 2.7rem;
+      background: var(--gold-grad);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent; -webkit-text-fill-color: transparent;
+      letter-spacing: 0.16em; padding-left: 0.16em;
+    }
+    .loader-name { font-family: var(--font-script); color: var(--gold); font-size: 1.6rem; }
+    .loader-sub { color: rgba(250, 250, 250, 0.5); font-size: 0.68rem; letter-spacing: 0.34em; text-transform: uppercase; }
+    @keyframes loaderPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201,162,39,0.35); }
+      50% { box-shadow: 0 0 0 20px rgba(201,162,39,0); }
+    }
+    @keyframes loaderSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .no-js #loader { display: none; }
+
+    /* ===== NAVBAR ===== */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      padding: 1.3rem clamp(1.25rem, 4vw, 3rem);
+      display: flex; align-items: center; justify-content: space-between;
+      transition: all var(--transition);
+      background: linear-gradient(180deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0) 100%);
+    }
+    #navbar.scrolled {
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 0.75rem clamp(1.25rem, 4vw, 3rem);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.55), 0 1px 0 rgba(201,162,39,0.15);
+    }
+    .brand { display: flex; flex-direction: column; line-height: 1.1; color: var(--text); }
+    .brand-name { font-family: var(--font-serif); font-size: 1.35rem; letter-spacing: 0.14em; font-weight: 600; color: var(--ivory); }
+    .brand-name em { font-style: normal; color: var(--gold); }
+    .brand-tag { font-size: 0.58rem; letter-spacing: 0.42em; text-transform: uppercase; color: rgba(250,250,250,0.6); margin-top: 0.2rem; }
+    #navLinks {
+      display: flex; align-items: center; gap: 1.9rem;
+      font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--text);
+    }
+    #navLinks a { position: relative; padding: 0.3rem 0; }
+    #navLinks a::after {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1px;
+      background: var(--gold); transition: width var(--transition);
+    }
+    #navLinks a:hover::after, #navLinks a.active::after { width: 100%; }
+    .nav-actions { display: flex; align-items: center; gap: 1.1rem; }
+    .lang-btn {
+      font-size: 0.72rem; letter-spacing: 0.14em; color: rgba(250,250,250,0.65);
+      padding: 0.25rem 0.45rem; transition: color var(--transition); font-weight: 500;
+    }
+    .lang-btn.active { color: var(--gold); border-bottom: 1px solid var(--gold); }
+    .lang-btn:hover { color: var(--gold); }
+    .lang-sep { color: rgba(250,250,250,0.35); font-size: 0.7rem; }
+    .cart-btn { position: relative; color: var(--ivory); display: flex; align-items: center; transition: color var(--transition); }
+    .cart-btn:hover { color: var(--gold); }
+    .cart-btn svg { width: 22px; height: 22px; }
+    .cart-count {
+      position: absolute; top: -7px; right: -9px;
+      background: linear-gradient(180deg, #E8C96A, #C9A227);
+      color: #1A1205;
+      font-size: 0.62rem; font-weight: 600; min-width: 17px; height: 17px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      padding: 0 4px;
+    }
+    #hamburger { display: none; flex-direction: column; gap: 5px; padding: 0.4rem; z-index: 960; }
+    #hamburger span { width: 26px; height: 1.5px; background: var(--ivory); transition: all 0.3s ease; }
+
+    /* ===== HERO — THE SPLASH ===== */
+    #hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      overflow: hidden; color: var(--text);
+    }
+    .hero-bg {
+      position: absolute; inset: -6% 0; z-index: 0;
+      background: url('images/hero-splash.jpg') center 38%/cover no-repeat;
+      will-change: transform;
+      animation: kenBurns 26s ease-in-out infinite alternate;
+      transform-origin: 50% 42%;
+    }
+    @keyframes kenBurns {
+      0%   { transform: scale(1) translateY(0); }
+      100% { transform: scale(1.14) translateY(-1.6%); }
+    }
+    .hero-veil {
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(10,10,10,0.72) 0%, rgba(10,10,10,0.28) 42%, rgba(10,10,10,0.55) 72%, #111111 100%),
+        radial-gradient(120% 90% at 50% 40%, rgba(121,2,34,0.22) 0%, transparent 60%);
+    }
+    .hero-content { position: relative; z-index: 2; padding: 7rem 1.5rem 5rem; max-width: 940px; }
+    .hero-script {
+      font-family: var(--font-script); color: var(--gold);
+      font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 1s ease 0.25s, transform 1s ease 0.25s;
+    }
+    #hero.loaded .hero-script { opacity: 1; transform: translateY(0); }
+    .hero-title {
+      color: var(--text);
+      margin: 0.9rem 0 1.4rem;
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 1s ease 0.45s, transform 1s ease 0.45s;
+    }
+    #hero.loaded .hero-title { opacity: 1; transform: translateY(0); }
+    .hero-title em { font-style: italic; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+    .hero-line {
+      width: 1px; height: 64px; margin: 0 auto 1.8rem;
+      background: linear-gradient(180deg, transparent, var(--gold));
+      opacity: 0; transition: opacity 1s ease 0.7s;
+    }
+    #hero.loaded .hero-line { opacity: 1; }
+    .hero-cta {
+      display: flex; gap: 1.1rem; justify-content: center; flex-wrap: wrap;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 1s ease 0.85s, transform 1s ease 0.85s;
+    }
+    #hero.loaded .hero-cta { opacity: 1; transform: translateY(0); }
+    .hero-est {
+      margin-top: 2.6rem; font-size: 0.66rem; letter-spacing: 0.4em; text-transform: uppercase;
+      color: rgba(250,250,250,0.6);
+      opacity: 0; transition: opacity 1s ease 1.05s;
+    }
+    #hero.loaded .hero-est { opacity: 1; }
+    /* Animated gold scroll chevron */
+    .scroll-cue {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      font-size: 0.58rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: rgba(250,250,250,0.7);
+    }
+    .scroll-cue .chevron {
+      width: 20px; height: 20px;
+      border-right: 1.5px solid var(--gold);
+      border-bottom: 1.5px solid var(--gold);
+      transform: rotate(45deg);
+      animation: chevronBounce 2s ease-in-out infinite;
+      filter: drop-shadow(0 0 6px rgba(201,162,39,0.6));
+    }
+    @keyframes chevronBounce {
+      0%, 100% { opacity: 0.4; transform: rotate(45deg) translate(0, 0); }
+      50% { opacity: 1; transform: rotate(45deg) translate(4px, 4px); }
+    }
+
+    /* ===== STATS STRIP ===== */
+    .stats-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+      background: rgba(201,162,39,0.22);
+      border-top: var(--gold-line); border-bottom: var(--gold-line);
+      background-color: var(--bg);
+      margin: 0;
+    }
+    .stat { text-align: center; padding: 2.6rem 1rem; background: var(--bg-soft); }
+    .stat-num {
+      font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 2.9rem);
+      background: var(--gold-grad); -webkit-background-clip: text; background-clip: text;
+      color: transparent; -webkit-text-fill-color: transparent; font-weight: 600;
+    }
+    .stat-num sup { font-size: 1.2rem; }
+    .stat-label { font-size: 0.66rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--warm-gray); margin-top: 0.4rem; }
+
+    /* ===== ABOUT / HERITAGE (hex burgundy backdrop) ===== */
+    #about {
+      background:
+        var(--hex-burgundy),
+        linear-gradient(180deg, rgba(121,2,34,0.30) 0%, rgba(17,17,17,0.96) 38%, #111111 100%),
+        var(--bg);
+      background-size: 56px 100px, 100% 100%, 100% 100%;
+    }
+    .about-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; max-width: 1200px; margin: 0 auto; }
+    .about-media { position: relative; }
+    .about-media .main-img {
+      width: 100%; height: 560px; object-fit: cover; border-radius: 2px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(201,162,39,0.35);
+    }
+    .about-media .accent-img {
+      position: absolute; bottom: -2.4rem; right: -1.2rem; width: 46%;
+      height: 240px; object-fit: cover; border-radius: 2px;
+      border: 6px solid #161310;
+      box-shadow: var(--shadow-md);
+    }
+    .about-badge {
+      position: absolute; top: 1.6rem; left: -1.2rem;
+      background: linear-gradient(160deg, #8B0F2C, #4A0115);
+      color: var(--ivory);
+      padding: 0.9rem 1.3rem; text-align: center;
+      border-left: 3px solid var(--gold);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .about-badge .yr { font-family: var(--font-serif); font-size: 1.9rem; color: var(--gold-lt); line-height: 1; }
+    .about-badge .cap { font-size: 0.58rem; letter-spacing: 0.26em; text-transform: uppercase; margin-top: 0.3rem; color: rgba(248,245,242,0.85); }
+    .about-text .script-label { display: block; margin-bottom: 0.5rem; }
+    .about-text h2 { margin-bottom: 1.2rem; }
+    .about-text p { color: var(--warm-gray); margin-bottom: 1.1rem; }
+    .about-text p strong { color: var(--text); font-weight: 600; }
+    .about-sign {
+      font-family: var(--font-script); font-size: 2.2rem;
+      background: var(--gold-grad); -webkit-background-clip: text; background-clip: text;
+      color: transparent; -webkit-text-fill-color: transparent;
+      margin-top: 1.2rem;
+    }
+    .about-sign span { display: block; font-family: var(--font-sans); font-size: 0.66rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--warm-gray); margin-top: 0.2rem; -webkit-text-fill-color: var(--warm-gray); }
+
+    /* value cards */
+    .values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; max-width: 1200px; margin: 4.5rem auto 0; }
+    .value-card {
+      background: rgba(23, 23, 23, 0.75); border: var(--gold-line);
+      padding: 2rem 1.4rem;
+      text-align: center; transition: all var(--transition);
+      backdrop-filter: blur(2px);
+    }
+    .value-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--gold); }
+    .value-icon {
+      width: 54px; height: 54px; margin: 0 auto 1.1rem;
+      border: 1px solid var(--gold); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); background: rgba(201,162,39,0.08);
+    }
+    .value-icon svg { width: 24px; height: 24px; }
+    .value-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .value-card p { font-size: 0.88rem; color: var(--warm-gray); }
+
+    /* timeline */
+    .timeline { max-width: 860px; margin: 5rem auto 0; position: relative; padding-top: 0.5rem; }
+    .timeline::before {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px;
+      background: linear-gradient(180deg, transparent, var(--gold) 12%, var(--gold) 88%, transparent);
+      transform: translateX(-50%);
+    }
+    .tl-item { display: flex; align-items: flex-start; gap: 2.4rem; padding: 1.4rem 0; position: relative; }
+    .tl-item:nth-child(odd) { flex-direction: row-reverse; text-align: right; }
+    .tl-dot {
+      position: absolute; left: 50%; top: 2rem; transform: translateX(-50%) rotate(45deg);
+      width: 12px; height: 12px; background: var(--bg);
+      border: 2px solid var(--gold);
+      z-index: 2;
+    }
+    .tl-content { flex: 1; padding: 0 1rem; }
+    .tl-year {
+      font-family: var(--font-serif); font-size: 1.7rem; font-weight: 600;
+      background: var(--gold-grad); -webkit-background-clip: text; background-clip: text;
+      color: transparent; -webkit-text-fill-color: transparent;
+    }
+    .tl-title { font-size: 0.74rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin: 0.15rem 0 0.45rem; }
+    .tl-content p { color: var(--warm-gray); font-size: 0.95rem; }
+
+    /* ===== WINE OF THE MONTH (gold hexagon frame) ===== */
+    #wotm {
+      background:
+        radial-gradient(90% 70% at 50% 0%, rgba(121,2,34,0.35) 0%, transparent 70%),
+        var(--bg);
+    }
+    .wotm-wrap {
+      max-width: 1080px; margin: 0 auto;
+      border: 1px solid var(--gold);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 1px rgba(201,162,39,0.2), 0 0 0 9px rgba(201,162,39,0.07), var(--shadow-lg);
+      display: grid; grid-template-columns: 1fr 1.15fr;
+      position: relative;
+    }
+    .wotm-wrap::before, .wotm-wrap::after {
+      content: ""; position: absolute; width: 56px; height: 56px;
+      border: 1px solid var(--gold); transform: rotate(30deg);
+      pointer-events: none;
+    }
+    .wotm-wrap::before { top: -16px; left: -16px; background: #101010; }
+    .wotm-wrap::after { bottom: -16px; right: -16px; background: #101010; }
+    .wotm-media { position: relative; min-height: 460px; overflow: hidden; }
+    .wotm-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .wotm-media::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent 70%, rgba(17,17,17,0.55));
+    }
+    .wotm-ribbon {
+      position: absolute; top: 1.4rem; left: 1.4rem; z-index: 3;
+      background: linear-gradient(180deg, #E8C96A, #C9A227);
+      color: #1A1205;
+      font-size: 0.64rem; letter-spacing: 0.26em; text-transform: uppercase;
+      padding: 0.5rem 1.1rem; font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+    }
+    .wotm-ribbon::after { content: ""; position: absolute; right: -9px; top: 0; border-left: 9px solid #C9A227; border-bottom: 9px solid transparent; }
+    .wotm-body { padding: clamp(2.2rem, 5vw, 4rem); display: flex; flex-direction: column; justify-content: center; }
+    .wotm-body .script-label { display: block; margin-bottom: 0.35rem; }
+    .wotm-body h3 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin-bottom: 0.4rem; }
+    .wotm-meta { font-size: 0.7rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.1rem; }
+    .wotm-notes { color: var(--warm-gray); font-size: 1rem; font-style: italic; font-family: var(--font-serif); margin-bottom: 1.3rem; }
+    .wotm-scores { display: flex; gap: 1.6rem; margin-bottom: 1.6rem; }
+    .wotm-score { text-align: center; }
+    .wotm-score .val { font-family: var(--font-serif); font-size: 1.9rem; font-weight: 600; color: var(--gold-lt); }
+    .wotm-score .lab { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--warm-gray); }
+    .wotm-price { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
+    .wotm-price .price { font-family: var(--font-serif); font-size: 2rem; color: var(--gold-lt); font-weight: 600; }
+    .wotm-price .price s { font-size: 1.1rem; color: var(--warm-gray); margin-left: 0.4rem; font-family: var(--font-sans); }
+
+    /* ===== WINE COLLECTION (hex + slider) ===== */
+    #wines {
+      background:
+        var(--hex-burgundy),
+        linear-gradient(180deg, rgba(121,2,34,0.22) 0%, rgba(17,17,17,0.6) 45%, #111111 100%),
+        var(--bg);
+      background-size: 56px 100px, 100% 100%, 100% 100%;
+    }
+    .filter-bar {
+      max-width: 1080px; margin: 0 auto 2.6rem;
+      display: flex; flex-wrap: wrap; gap: 0.8rem 1.6rem; justify-content: center; align-items: center;
+      padding: 1.2rem 1.4rem;
+      border-top: var(--gold-line); border-bottom: var(--gold-line);
+      background: rgba(23, 23, 23, 0.6);
+    }
+    .filter-group { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; }
+    .filter-group .fg-label { font-size: 0.62rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+    .filter-btn {
+      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--warm-gray);
+      padding: 0.45rem 0.9rem; border: 1px solid transparent; transition: all var(--transition);
+      font-weight: 500;
+    }
+    .filter-btn:hover { color: var(--gold); border-color: var(--gold); }
+    .filter-btn.active { color: #1A1205; background: linear-gradient(180deg, #E8C96A, #C9A227); border-color: #E8C96A; }
+
+    /* horizontal carousel */
+    .wine-slider { position: relative; max-width: 1280px; margin: 0 auto; }
+    .wine-grid {
+      display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 4rem) / 3);
+      gap: 2rem; max-width: 1200px; margin: 0 auto;
+      overflow-x: auto; scroll-snap-type: x mandatory;
+      scrollbar-width: none; -ms-overflow-style: none;
+      padding: 0.4rem 0 1.4rem;
+      scroll-behavior: smooth;
+    }
+    .wine-grid::-webkit-scrollbar { display: none; }
+    .wine-grid > * { scroll-snap-align: start; }
+    .slider-arrow {
+      position: absolute; top: 38%; z-index: 5;
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: rgba(17, 17, 17, 0.82);
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+    }
+    .slider-arrow svg { width: 18px; height: 18px; }
+    .slider-arrow:hover {
+      background: linear-gradient(180deg, #E8C96A, #C9A227);
+      color: #1A1205;
+      box-shadow: 0 0 20px rgba(201,162,39,0.55);
+      transform: scale(1.06);
+    }
+    .slider-arrow.prev { left: -0.5rem; }
+    .slider-arrow.next { right: -0.5rem; }
+
+    .wine-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(201, 162, 39, 0.28);
+      transition: all var(--transition);
+      display: flex; flex-direction: column;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+    .wine-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); border-color: var(--gold); }
+    .wine-media { position: relative; height: 300px; overflow: hidden; cursor: zoom-in; }
+    .wine-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s cubic-bezier(0.22, 0.61, 0.36, 1); }
+    .wine-card:hover .wine-media img { transform: scale(1.15); }
+    .wine-media::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(10,10,10,0.05) 55%, rgba(10,10,10,0.66));
+    }
+    .wine-media .zoom-hint {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.8);
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid rgba(248,245,242,0.8); color: var(--ivory);
+      background: rgba(10,10,10,0.5); backdrop-filter: blur(3px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: all 0.35s ease; z-index: 3;
+    }
+    .wine-media .zoom-hint svg { width: 18px; height: 18px; }
+    .wine-card:hover .wine-media .zoom-hint { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    /* hexagon badges */
+    .wine-badge {
+      position: absolute; top: 1rem; left: 1rem; z-index: 2;
+      background: linear-gradient(180deg, #E8C96A, #C9A227);
+      color: #1A1205;
+      font-family: var(--font-script); font-size: 1.05rem; padding: 0.32rem 1.05rem 0.34rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+      clip-path: polygon(12% 0, 88% 0, 100% 25%, 88% 50%, 100% 75%, 88% 100%, 12% 100%, 0 75%, 12% 50%, 0 25%);
+    }
+    .wine-badge.burgundy { background: linear-gradient(180deg, #8B0F2C, #5E011A); color: var(--gold-lt); }
+    .wine-limited {
+      position: absolute; bottom: 0.9rem; left: 1.1rem; z-index: 2;
+      color: var(--gold-lt); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.9);
+      font-weight: 600;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+    }
+    .wine-limited::before { content: "◆"; font-size: 0.6rem; color: var(--gold); }
+    .wine-info { padding: 1.6rem 1.5rem 1.5rem; display: flex; flex-direction: column; flex: 1; background: var(--ivory); color: var(--charcoal); }
+    .wine-name { font-size: 1.45rem; margin-bottom: 0.15rem; color: var(--charcoal); }
+    .wine-meta { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: #8A857C; margin-bottom: 0.7rem; }
+    .wine-notes { font-size: 0.88rem; color: #6A655C; font-style: italic; font-family: var(--font-serif); margin-bottom: 0.7rem; line-height: 1.55; }
+    .wine-pairing { font-size: 0.78rem; color: var(--charcoal); margin-bottom: 0.8rem; }
+    .wine-pairing b { color: var(--gold-dk); font-weight: 600; letter-spacing: 0.08em; }
+    .wine-stars { color: var(--gold); font-size: 0.82rem; letter-spacing: 0.18em; margin-bottom: 0.3rem; }
+    .wine-stars .pts { color: #8A857C; font-size: 0.72rem; letter-spacing: 0.06em; margin-left: 0.4rem; }
+    .wine-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding-top: 1rem; border-top: 1px solid rgba(201,162,39,0.35); }
+    .wine-price { font-family: var(--font-serif); font-size: 1.5rem; color: var(--burgundy); font-weight: 600; }
+    .wine-price small { font-size: 0.8rem; color: #8A857C; font-family: var(--font-sans); font-weight: 300; }
+    .add-cart {
+      background: var(--burgundy); color: var(--ivory);
+      padding: 0.6rem 1.1rem; font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase;
+      font-weight: 500; transition: all var(--transition); border-radius: 2px;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      border: 1px solid rgba(201,162,39,0.4);
+    }
+    .add-cart:hover { background: var(--burgundy-lt); color: var(--ivory); transform: translateY(-1px); box-shadow: 0 0 14px rgba(201,162,39,0.35); }
+    .add-cart svg { width: 14px; height: 14px; }
+    .no-wines { text-align: center; padding: 3rem; color: var(--warm-gray); font-style: italic; font-family: var(--font-serif); font-size: 1.2rem; display: none; }
+
+    /* ===== LIGHTBOX ===== */
+    #lightbox {
+      position: fixed; inset: 0; z-index: 1600;
+      background: rgba(5, 5, 5, 0.94); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; padding: 2rem;
+      opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #lightbox.open { opacity: 1; visibility: visible; }
+    #lightbox img {
+      max-width: min(92vw, 1000px); max-height: 84vh; object-fit: contain;
+      border: 1px solid rgba(201,162,39,0.4);
+      box-shadow: 0 30px 90px rgba(0,0,0,0.8);
+      transform: scale(0.94); transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    #lightbox.open img { transform: scale(1); }
+    #lightbox .lb-close {
+      position: absolute; top: 1.4rem; right: 1.6rem;
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid var(--gold); color: var(--gold);
+      background: rgba(17,17,17,0.8);
+      font-size: 1.5rem; display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+    #lightbox .lb-close:hover { background: var(--gold); color: #1A1205; transform: rotate(90deg); }
+
+    /* ===== TERROIR (dark atmospheric band) ===== */
+    #terroir {
+      background: linear-gradient(rgba(10,10,10,0.86), rgba(10,10,10,0.9)), url('images/cellar-barrels.jpg') center/cover fixed;
+      color: var(--text);
+    }
+    .terroir-wrap { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }
+    .terroir-wrap .script-label { display: block; margin-bottom: 0.5rem; }
+    .terroir-wrap h2 { color: var(--text); margin-bottom: 1.2rem; }
+    .terroir-wrap p { color: rgba(250,250,250,0.78); margin-bottom: 1rem; }
+    .terroir-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 0.5rem; }
+    .terroir-fact { border: var(--gold-line); padding: 1.2rem 1.1rem; background: rgba(250,250,250,0.04); }
+    .terroir-fact .val { font-family: var(--font-serif); font-size: 1.7rem; color: var(--gold-lt); font-weight: 600; }
+    .terroir-fact .lbl { font-size: 0.64rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(250,250,250,0.7); margin-top: 0.2rem; }
+
+    /* ===== TOURS (cinematic gallery slider) ===== */
+    #tours { background: var(--bg); }
+    .gallery-slider { position: relative; max-width: 1200px; margin: 0 auto 4rem; }
+    .gallery-track {
+      display: flex; gap: 0.9rem; overflow-x: auto; scroll-snap-type: x mandatory;
+      scrollbar-width: none; -ms-overflow-style: none;
+      scroll-behavior: smooth;
+    }
+    .gallery-track::-webkit-scrollbar { display: none; }
+    .eg-item {
+      position: relative; overflow: hidden; border-radius: 2px; height: 260px;
+      flex: 0 0 calc(25% - 0.68rem); scroll-snap-align: start;
+      border: 1px solid rgba(201,162,39,0.2);
+    }
+    .eg-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s cubic-bezier(0.22, 0.61, 0.36, 1); }
+    .eg-item:hover img { transform: scale(1.15); }
+    .eg-item .eg-cap {
+      position: absolute; inset: 0; display: flex; align-items: flex-end;
+      padding: 1rem; color: var(--ivory); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      background: linear-gradient(180deg, transparent 50%, rgba(5,5,5,0.82));
+      opacity: 0; transition: opacity var(--transition);
+    }
+    .eg-item:hover .eg-cap { opacity: 1; }
+    .tour-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+    .tour-card {
+      background: var(--bg-card); border: var(--gold-line);
+      display: flex; flex-direction: column; transition: all var(--transition);
+    }
+    .tour-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); border-color: var(--gold); }
+    .tour-card.featured { border: 1px solid var(--gold); position: relative; box-shadow: 0 0 0 1px rgba(201,162,39,0.15), 0 0 40px rgba(121,2,34,0.35); }
+    .tour-card.featured::before {
+      content: attr(data-feature); position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(180deg, #E8C96A, #C9A227); color: #1A1205;
+      font-size: 0.62rem; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600;
+      padding: 0.35rem 1rem; z-index: 2;
+    }
+    .tour-media { height: 200px; overflow: hidden; }
+    .tour-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s ease; }
+    .tour-card:hover .tour-media img { transform: scale(1.15); }
+    .tour-body { padding: 1.6rem 1.5rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
+    .tour-body h3 { font-size: 1.35rem; margin-bottom: 0.15rem; }
+    .tour-meta { font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+    .tour-body p { font-size: 0.9rem; color: var(--warm-gray); margin-bottom: 1rem; }
+    .tour-includes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+    .tour-includes span {
+      font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase;
+      border: 1px solid rgba(201,162,39,0.5); color: var(--gold);
+      padding: 0.3rem 0.7rem; font-weight: 500;
+    }
+    .tour-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
+    .tour-price { font-family: var(--font-serif); font-size: 1.55rem; color: var(--gold-lt); font-weight: 600; }
+    .tour-price small { font-size: 0.75rem; color: var(--warm-gray); font-family: var(--font-sans); font-weight: 300; display: block; letter-spacing: 0.06em; }
+
+    /* ===== JOURNAL (editorial, hex accents) ===== */
+    #journal {
+      background:
+        radial-gradient(70% 50% at 85% 8%, rgba(121,2,34,0.28) 0%, transparent 60%),
+        var(--bg-soft);
+    }
+    .journal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+    .journal-card {
+      background: var(--bg-card); border: var(--gold-line);
+      overflow: hidden; display: flex; flex-direction: column; transition: all var(--transition);
+    }
+    .journal-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); border-color: var(--gold); }
+    .journal-media { height: 230px; overflow: hidden; position: relative; }
+    .journal-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s ease; }
+    .journal-card:hover .journal-media img { transform: scale(1.15); }
+    .journal-date {
+      position: absolute; top: 1rem; left: 1rem; z-index: 2;
+      background: rgba(10, 10, 10, 0.85); color: var(--gold-lt);
+      font-family: var(--font-serif); font-size: 0.95rem; font-weight: 600;
+      padding: 0.4rem 0.8rem; border-left: 3px solid var(--gold);
+      backdrop-filter: blur(3px);
+    }
+    .journal-body { padding: 1.6rem 1.5rem 1.6rem; display: flex; flex-direction: column; flex: 1; }
+    .journal-cat { font-size: 0.62rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 0.5rem; }
+    .journal-body h3 { font-size: 1.3rem; margin-bottom: 0.6rem; line-height: 1.3; }
+    .journal-body p { font-size: 0.9rem; color: var(--warm-gray); margin-bottom: 1.1rem; }
+    .journal-link {
+      margin-top: auto; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold-lt); font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: color var(--transition);
+    }
+    .journal-link:hover { color: var(--gold); }
+    .journal-link svg { width: 16px; height: 16px; transition: transform var(--transition); }
+    .journal-link:hover svg { transform: translateX(5px); }
+
+    /* ===== TESTIMONIALS (auto slider) ===== */
+    #testimonials {
+      background:
+        radial-gradient(80% 60% at 15% 90%, rgba(121,2,34,0.3) 0%, transparent 65%),
+        var(--bg);
+    }
+    .t-slider { position: relative; max-width: 1200px; margin: 0 auto; }
+    .testimonial-track {
+      display: grid; grid-auto-flow: column; grid-auto-columns: 100%;
+      overflow-x: auto; scroll-snap-type: x mandatory;
+      scrollbar-width: none; -ms-overflow-style: none;
+      scroll-behavior: smooth;
+    }
+    .testimonial-track::-webkit-scrollbar { display: none; }
+    .testimonial-track > * { scroll-snap-align: center; }
+    .testimonial-card {
+      background: var(--bg-card); border: var(--gold-line);
+      padding: 2.6rem 2.2rem; text-align: center; transition: all var(--transition);
+      display: flex; flex-direction: column;
+      margin: 0 1rem;
+    }
+    .testimonial-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--gold); }
+    .t-quote-mark { font-family: var(--font-serif); font-size: 4rem; color: var(--gold); line-height: 0.6; margin-bottom: 1.1rem; height: 1.6rem; }
+    .t-stars { color: var(--gold); font-size: 0.95rem; letter-spacing: 0.24em; margin-bottom: 1rem; text-shadow: 0 0 12px rgba(201,162,39,0.45); }
+    .t-text { font-family: var(--font-serif); font-style: italic; font-size: 1.15rem; color: var(--text); margin-bottom: 1.4rem; flex: 1; }
+    .t-author { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-lt); font-weight: 600; }
+    .t-role { font-size: 0.68rem; color: var(--warm-gray); margin-top: 0.25rem; }
+    .t-dots { display: flex; justify-content: center; gap: 0.6rem; margin-top: 1.6rem; }
+    .t-dots button {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: rgba(201,162,39,0.3); border: 1px solid rgba(201,162,39,0.5);
+      transition: all var(--transition);
+    }
+    .t-dots button.active { background: var(--gold); border-color: var(--gold-lt); box-shadow: 0 0 10px rgba(201,162,39,0.6); transform: scale(1.25); }
+
+    /* ===== AWARDS (hex + gold medals) ===== */
+    #awards {
+      background:
+        var(--hex-burgundy),
+        linear-gradient(180deg, rgba(121,2,34,0.24) 0%, rgba(17,17,17,0.75) 55%, #111111 100%),
+        var(--bg);
+      background-size: 56px 100px, 100% 100%, 100% 100%;
+    }
+    .awards-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; max-width: 1100px; margin: 0 auto; }
+    .award-card {
+      background: rgba(23, 23, 23, 0.8); border: var(--gold-line);
+      padding: 2.2rem 1.4rem; text-align: center; transition: all var(--transition);
+      position: relative;
+    }
+    .award-card::before {
+      content: ""; position: absolute; top: -8px; left: 50%; transform: translateX(-50%) rotate(30deg);
+      width: 14px; height: 14px; background: #101010; border: 1px solid var(--gold);
+    }
+    .award-card:hover { transform: translateY(-6px); box-shadow: 0 0 30px rgba(201,162,39,0.18), var(--shadow-md); border-color: var(--gold); }
+    .award-icon {
+      width: 68px; height: 68px; margin: 0 auto 1.1rem;
+      color: var(--gold); display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(201,162,39,0.55); border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(232,201,106,0.22), rgba(201,162,39,0.06) 70%);
+      box-shadow: 0 0 18px rgba(201,162,39,0.25), inset 0 0 12px rgba(201,162,39,0.15);
+      position: relative;
+    }
+    .award-icon::after {
+      content: ""; position: absolute; inset: -6px; border-radius: 50%;
+      border: 1px dashed rgba(201,162,39,0.4);
+    }
+    .award-icon svg { width: 100%; height: 100%; }
+    .award-card h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+    .award-card .yr { font-size: 0.66rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 0.55rem; }
+    .award-card p { font-size: 0.84rem; color: var(--warm-gray); }
+
+    /* ===== WINE CLUB ===== */
+    #wine-club {
+      background: linear-gradient(rgba(40, 0, 11, 0.94), rgba(20, 0, 5, 0.97)), url('images/cellar-candles.jpg') center/cover fixed;
+      color: var(--text);
+    }
+    #wine-club .section-head h2 { color: var(--text); }
+    #wine-club .section-head p { color: rgba(250,250,250,0.72); }
+    .club-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1150px; margin: 0 auto; }
+    .club-card {
+      background: rgba(23, 23, 23, 0.72);
+      border: 1px solid rgba(201,162,39,0.45);
+      padding: 2.4rem 2rem; text-align: center;
+      transition: all var(--transition); display: flex; flex-direction: column;
+      backdrop-filter: blur(3px);
+    }
+    .club-card:hover { transform: translateY(-8px); border-color: var(--gold); background: rgba(30, 30, 30, 0.8); box-shadow: 0 0 34px rgba(201,162,39,0.14); }
+    .club-card.featured { border: 1px solid var(--gold); position: relative; box-shadow: 0 0 0 1px rgba(201,162,39,0.2), 0 0 46px rgba(121,2,34,0.4); }
+    .club-card.featured::before {
+      content: attr(data-feature); position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(180deg, #E8C96A, #C9A227); color: #1A1205;
+      font-size: 0.6rem; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 600;
+      padding: 0.35rem 1.1rem;
+    }
+    .club-name { font-family: var(--font-script); font-size: 1.9rem; color: var(--gold); margin-bottom: 0.3rem; }
+    .club-price { font-family: var(--font-serif); font-size: 2.4rem; color: var(--ivory); font-weight: 600; }
+    .club-price small { font-size: 0.85rem; color: rgba(250,250,250,0.6); font-family: var(--font-sans); font-weight: 300; }
+    .club-perks { margin: 1.4rem 0 1.8rem; text-align: left; }
+    .club-perks li {
+      padding: 0.55rem 0 0.55rem 1.9rem; position: relative;
+      color: rgba(250,250,250,0.85); font-size: 0.9rem; border-bottom: 1px solid rgba(201,162,39,0.18);
+    }
+    .club-perks li::before {
+      content: "◆"; position: absolute; left: 0.2rem; top: 0.52rem;
+      color: var(--gold); font-size: 0.72rem;
+    }
+    .club-card .btn { margin-top: auto; }
+
+    /* ===== NEWSLETTER (INNER CIRCLE) ===== */
+    #newsletter {
+      background:
+        radial-gradient(70% 60% at 50% 100%, rgba(121,2,34,0.35) 0%, transparent 65%),
+        var(--bg);
+    }
+    .inner-circle {
+      max-width: 860px; margin: 0 auto; text-align: center;
+      border: 1px solid var(--gold);
+      background: var(--bg-card);
+      padding: clamp(2.4rem, 6vw, 4.5rem) clamp(1.4rem, 5vw, 4rem);
+      position: relative;
+      box-shadow: 0 0 0 1px rgba(201,162,39,0.16), 0 0 0 9px rgba(201,162,39,0.05), var(--shadow-md);
+    }
+    .inner-circle::before, .inner-circle::after {
+      content: ""; position: absolute; width: 42px; height: 42px; border: 1px solid var(--gold);
+      transform: rotate(30deg);
+    }
+    .inner-circle::before { top: 14px; left: 18px; }
+    .inner-circle::after { bottom: 14px; right: 18px; }
+    .inner-circle .script-label { display: block; margin-bottom: 0.5rem; }
+    .inner-circle h2 { margin-bottom: 0.9rem; }
+    .inner-circle > p { color: var(--warm-gray); max-width: 540px; margin: 0 auto 2rem; }
+    .newsletter-form { display: flex; gap: 0.8rem; max-width: 540px; margin: 0 auto; }
+    .newsletter-form input[type="email"] {
+      flex: 1; background: #0E0E0E; border: 1px solid rgba(201,162,39,0.5);
+      padding: 0.95rem 1.2rem; color: var(--text); font-family: var(--font-sans);
+      font-size: 0.9rem; border-radius: 2px; transition: border-color var(--transition);
+    }
+    .newsletter-form input[type="email"]::placeholder { color: #8A857C; }
+    .newsletter-form input[type="email"]:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 14px rgba(201,162,39,0.2); }
+    .inner-perks { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 1.6rem; }
+    .inner-perks span { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--warm-gray); display: inline-flex; align-items: center; gap: 0.45rem; }
+    .inner-perks svg { width: 14px; height: 14px; color: var(--gold); }
+
+    /* ===== CONTACT ===== */
+    #contact { background: var(--bg-soft); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); max-width: 1150px; margin: 0 auto; }
+    .contact-info h3 { font-size: 1.7rem; margin-bottom: 0.6rem; }
+    .contact-info > p { color: var(--warm-gray); margin-bottom: 1.8rem; }
+    .c-block { display: flex; gap: 1rem; margin-bottom: 1.4rem; }
+    .c-icon {
+      width: 44px; height: 44px; flex: 0 0 44px;
+      border: 1px solid var(--gold); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); background: rgba(201,162,39,0.08);
+    }
+    .c-icon svg { width: 18px; height: 18px; }
+    .c-block h4 { font-size: 1.02rem; margin-bottom: 0.15rem; }
+    .c-block p, .c-block a { font-size: 0.88rem; color: var(--warm-gray); }
+    .c-block a:hover { color: var(--gold); }
+    .social-row { display: flex; gap: 0.9rem; margin-top: 1.8rem; }
+    .social-row a {
+      width: 42px; height: 42px; border: 1px solid var(--gold); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; color: var(--gold);
+      transition: all var(--transition);
+    }
+    .social-row a:hover { background: var(--gold); color: #1A1205; transform: translateY(-3px); box-shadow: 0 0 16px rgba(201,162,39,0.45); }
+    .social-row svg { width: 17px; height: 17px; }
+    .contact-form {
+      background: var(--bg-card); border: var(--gold-line);
+      padding: clamp(1.8rem, 4vw, 2.8rem);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label { display: block; font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 0.45rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; background: #0E0E0E; border: 1px solid rgba(201,162,39,0.4);
+      padding: 0.85rem 1rem; color: var(--text); font-family: var(--font-sans);
+      font-size: 0.9rem; border-radius: 2px; transition: border-color var(--transition);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 12px rgba(201,162,39,0.18); }
+    .form-note { font-size: 0.72rem; color: var(--warm-gray); margin-top: 0.7rem; display: flex; align-items: center; gap: 0.4rem; }
+    .form-note svg { width: 13px; height: 13px; color: var(--gold); flex: 0 0 auto; }
+
+    /* ===== FOOTER (deep burgundy, gold accents) ===== */
+    footer {
+      background: linear-gradient(180deg, #5E011A 0%, #3A010F 55%, #26010A 100%);
+      color: rgba(250,250,250,0.85);
+      padding: clamp(3.5rem, 7vw, 5.5rem) clamp(1.25rem, 5vw, 4rem) 0;
+      border-top: 1px solid rgba(201,162,39,0.35);
+      position: relative;
+    }
+    footer::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .footer-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 2.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(201,162,39,0.25);
+    }
+    .footer-brand .brand-name { color: var(--ivory); font-size: 1.6rem; }
+    .footer-brand p { font-size: 0.88rem; color: rgba(250,250,250,0.65); margin: 1rem 0 1.4rem; max-width: 300px; }
+    .footer-col h4 {
+      color: var(--gold); font-family: var(--font-sans); font-size: 0.7rem;
+      letter-spacing: 0.28em; text-transform: uppercase; font-weight: 600; margin-bottom: 1.2rem;
+    }
+    .footer-col ul li { margin-bottom: 0.65rem; }
+    .footer-col ul a { font-size: 0.88rem; color: rgba(250,250,250,0.75); transition: color var(--transition), padding-left var(--transition); }
+    .footer-col ul a:hover { color: var(--gold); padding-left: 6px; }
+    .footer-contact li { display: flex; gap: 0.7rem; font-size: 0.88rem; color: rgba(250,250,250,0.75); margin-bottom: 0.8rem; }
+    .footer-contact svg { width: 15px; height: 15px; color: var(--gold); flex: 0 0 auto; margin-top: 0.25rem; }
+    .footer-social { display: flex; gap: 0.8rem; margin-top: 1.2rem; }
+    .footer-social a {
+      width: 38px; height: 38px; border: 1px solid rgba(201,162,39,0.5); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; color: var(--gold);
+      transition: all var(--transition);
+    }
+    .footer-social a:hover { background: var(--gold); color: #3A010F; transform: translateY(-3px); box-shadow: 0 0 16px rgba(201,162,39,0.4); }
+    .footer-social svg { width: 15px; height: 15px; }
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      padding: 1.6rem 0 2rem;
+      font-size: 0.74rem; color: rgba(250,250,250,0.55);
+    }
+    .footer-bottom .pay { display: flex; gap: 0.5rem; align-items: center; }
+    .footer-bottom .pay span { border: 1px solid rgba(201,162,39,0.4); padding: 0.2rem 0.6rem; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(250,250,250,0.75); }
+
+    /* ===== MODALS (dark) ===== */
+    .modal {
+      position: fixed; inset: 0; z-index: 1500;
+      background: rgba(5, 5, 5, 0.78); backdrop-filter: blur(5px);
+      display: flex; align-items: center; justify-content: center; padding: 1.4rem;
+      opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .modal.open { opacity: 1; visibility: visible; }
+    .modal-box {
+      background: var(--bg-card);
+      max-width: 520px; width: 100%;
+      border-top: 3px solid var(--gold);
+      box-shadow: 0 0 0 1px rgba(201,162,39,0.2), var(--shadow-lg);
+      padding: clamp(1.8rem, 4vw, 2.6rem);
+      position: relative;
+      max-height: 88vh; overflow-y: auto;
+      transform: translateY(18px); transition: transform 0.35s ease;
+    }
+    .modal.open .modal-box { transform: translateY(0); }
+    .modal-close {
+      position: absolute; top: 0.9rem; right: 1rem;
+      width: 34px; height: 34px; border-radius: 50%;
+      color: var(--warm-gray); font-size: 1.4rem; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+    .modal-close:hover { color: var(--gold); background: rgba(201,162,39,0.12); transform: rotate(90deg); }
+    .modal-box h3 { font-size: 1.7rem; margin: 0.6rem 0 0.4rem; }
+    .modal-box .script-label { display: block; }
+    .modal-box > p { color: var(--warm-gray); font-size: 0.9rem; margin-bottom: 1.4rem; }
+    .modal-success { text-align: center; padding: 1.2rem 0; }
+    .modal-success .check {
+      width: 64px; height: 64px; margin: 0 auto 1.2rem;
+      border: 1px solid var(--gold); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      box-shadow: 0 0 22px rgba(201,162,39,0.35);
+    }
+    .modal-success .check svg { width: 30px; height: 30px; }
+
+    /* ===== CART MODAL ===== */
+    #cartModal .modal-box { max-width: 620px; }
+    .cart-items { margin: 0.4rem 0 1.2rem; }
+    .cart-item {
+      display: grid; grid-template-columns: 64px 1fr auto; gap: 1rem; align-items: center;
+      padding: 0.9rem 0; border-bottom: 1px solid rgba(201,162,39,0.25);
+    }
+    .cart-item img { width: 64px; height: 64px; object-fit: cover; border: 1px solid rgba(201,162,39,0.4); }
+    .cart-item .ci-name { font-family: var(--font-serif); font-size: 1.05rem; color: var(--text); }
+    .cart-item .ci-meta { font-size: 0.7rem; color: var(--warm-gray); letter-spacing: 0.08em; text-transform: uppercase; }
+    .cart-item .ci-qty { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.35rem; }
+    .cart-item .ci-qty button {
+      width: 24px; height: 24px; border: 1px solid var(--gold); color: var(--gold);
+      font-size: 0.95rem; display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition); background: #0E0E0E;
+    }
+    .cart-item .ci-qty button:hover { background: var(--gold); color: #1A1205; }
+    .cart-item .ci-qty .q { font-size: 0.85rem; min-width: 20px; text-align: center; color: var(--text); }
+    .cart-item .ci-right { text-align: right; }
+    .cart-item .ci-price { font-family: var(--font-serif); font-size: 1.15rem; color: var(--gold-lt); font-weight: 600; }
+    .cart-item .ci-remove { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--warm-gray); margin-top: 0.3rem; transition: color var(--transition); }
+    .cart-item .ci-remove:hover { color: var(--gold); }
+    .cart-total { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-top: 1px solid var(--gold); font-family: var(--font-serif); font-size: 1.25rem; color: var(--text); }
+    .cart-total .amt { color: var(--gold-lt); font-weight: 600; }
+    .cart-empty { text-align: center; color: var(--warm-gray); padding: 1.6rem 0; font-style: italic; font-family: var(--font-serif); font-size: 1.05rem; }
+    .cart-actions { display: flex; gap: 0.9rem; margin-top: 0.6rem; }
+    .cart-actions .btn { flex: 1; }
+    .secure-note { display: flex; align-items: center; justify-content: center; gap: 0.45rem; font-size: 0.7rem; color: var(--warm-gray); margin-top: 1rem; }
+    .secure-note svg { width: 13px; height: 13px; color: var(--gold); }
+
+    /* ===== TOAST ===== */
+    #toast {
+      position: fixed; bottom: 2rem; left: 50%; transform: translate(-50%, 120%);
+      background: #1A1A1A; color: var(--ivory);
+      padding: 0.95rem 1.8rem; z-index: 1800;
+      border-left: 3px solid var(--gold);
+      font-size: 0.85rem; letter-spacing: 0.04em;
+      box-shadow: 0 0 24px rgba(0,0,0,0.6);
+      transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+      max-width: 92vw; text-align: center;
+    }
+    #toast.show { transform: translate(-50%, 0); }
+
+    /* ===== BACK TO TOP ===== */
+    #toTop {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 800;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: #171717; color: var(--gold);
+      border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden; transform: translateY(14px);
+      transition: all var(--transition);
+    }
+    #toTop.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    #toTop:hover { background: var(--gold); color: #1A1205; box-shadow: 0 0 18px rgba(201,162,39,0.5); }
+    #toTop svg { width: 18px; height: 18px; }
+
+    /* ===== SCROLL ANIMATION ===== */
+    .fade-up { opacity: 0; transform: translateY(34px); transition: opacity 0.9s ease, transform 0.9s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-in { opacity: 0; transition: opacity 1.1s ease; }
+    .fade-in.visible { opacity: 1; }
+    .no-js .fade-up, .no-js .fade-in, html.no-js .fade-up, html.no-js .fade-in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .fade-up, .fade-in { opacity: 1; transform: none; }
+      .hero-bg { animation: none; }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .wine-grid { grid-auto-columns: calc((100% - 2rem) / 2); }
+      .tour-grid, .journal-grid, .club-grid { grid-template-columns: repeat(2, 1fr); }
+      .values { grid-template-columns: repeat(2, 1fr); }
+      .awards-grid { grid-template-columns: repeat(2, 1fr); }
+      .eg-item { flex: 0 0 calc(50% - 0.45rem); }
+      .about-grid, .terroir-wrap, .contact-grid, .wotm-wrap { grid-template-columns: 1fr; }
+      .wotm-media { min-height: 340px; }
+      .about-media .accent-img { right: 0.4rem; }
+      .slider-arrow.prev { left: 0.2rem; }
+      .slider-arrow.next { right: 0.2rem; }
+    }
+    @media (max-width: 768px) {
+      #navLinks {
+        position: fixed; top: 0; right: 0; height: 100vh; width: min(78vw, 340px);
+        background: rgba(20, 20, 20, 0.98);
+        backdrop-filter: blur(8px);
+        flex-direction: column; align-items: flex-start; justify-content: center;
+        padding: 5rem 2.5rem; gap: 1.7rem;
+        transform: translateX(100%); transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+        z-index: 950;
+        border-left: 1px solid rgba(201,162,39,0.3);
+      }
+      #navLinks.open { transform: translateX(0); }
+      #hamburger { display: flex; }
+      .nav-actions { margin-left: auto; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .timeline::before { left: 16px; }
+      .tl-item, .tl-item:nth-child(odd) { flex-direction: column; text-align: left; gap: 0.3rem; padding-left: 3rem; }
+      .tl-dot { left: 16px; top: 1.5rem; transform: translateX(-50%) rotate(45deg); }
+      .tl-content { padding: 0; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .newsletter-form { flex-direction: column; }
+      .form-row { grid-template-columns: 1fr; }
+      .wine-grid { grid-auto-columns: 88%; }
+    }
+    @media (max-width: 560px) {
+      .wine-grid { grid-auto-columns: 92%; }
+      .tour-grid, .journal-grid, .club-grid, .values, .awards-grid { grid-template-columns: 1fr; }
+      .eg-item { flex: 0 0 92%; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .filter-bar { flex-direction: column; align-items: flex-start; }
+      .cart-actions { flex-direction: column; }
+      .about-media .main-img { height: 420px; }
+      .about-media .accent-img { position: static; width: 82%; margin: -3rem auto 0; height: 200px; border: 6px solid #161310; }
+      .slider-arrow { width: 40px; height: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== LOADING SCREEN ===== -->
+  <div id="loader" role="status" aria-label="Loading Tenuta Rossi Vini">
+    <div class="loader-ring"><span>TRV</span></div>
+    <div class="loader-name">Tenuta Rossi Vini</div>
+    <div class="loader-sub">Montalcino · Est. 1887</div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar" aria-label="Main navigation">
+    <a href="#hero" class="brand" aria-label="Tenuta Rossi Vini home">
+      <span class="brand-name">TENUTA <em>ROSSI</em> VINI</span>
+      <span class="brand-tag">Montalcino · Est. 1887</span>
+    </a>
+    <ul id="navLinks">
+      <li><a href="#about" data-en="Heritage" data-it="Storia">Heritage</a></li>
+      <li><a href="#wines" data-en="Collection" data-it="Collezione">Collection</a></li>
+      <li><a href="#tours" data-en="Tours" data-it="Tour">Tours</a></li>
+      <li><a href="#journal" data-en="Journal" data-it="Diario">Journal</a></li>
+      <li><a href="#testimonials" data-en="Praise" data-it="Recensioni">Praise</a></li>
+      <li><a href="#contact" data-en="Contact" data-it="Contatti">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="lang-btn active" data-lang="en" aria-label="Switch to English">EN</button>
+      <span class="lang-sep">|</span>
+      <button class="lang-btn" data-lang="it" aria-label="Passa all'italiano">IT</button>
+      <button class="cart-btn" id="cartBtn" aria-label="Open shopping cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21.5 7H6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20.5" r="1.3"/><circle cx="17.5" cy="20.5" r="1.3"/></svg>
+        <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+      </button>
+      <button id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header id="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="hero-content">
+      <span class="hero-script">Benvenuti · Since 1887</span>
+      <h1 class="hero-title" data-en="Where Passion Meets<br><em>The Pour</em>" data-it="Dove la Passione Incontra<br><em>Il Versamento</em>">Where Passion Meets<br><em>The Pour</em></h1>
+      <div class="hero-line" aria-hidden="true"></div>
+      <div class="hero-cta">
+        <a href="#wines" class="btn" data-en="Explore the Collection" data-it="Esplora la Collezione">Explore the Collection</a>
+        <a href="#wine-club" class="btn btn-outline-light" data-en="Join the Wine Club" data-it="Unisciti al Wine Club">Join the Wine Club</a>
+      </div>
+      <div class="hero-est">Montalcino · Toscana · Italia</div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true">
+      <div class="chevron"></div>
+      <span>Scroll</span>
+    </div>
+  </header>
+
+  <!-- ===== STATS ===== -->
+  <section class="stats-strip" aria-label="Winery statistics">
+    <div class="stat fade-up"><div class="stat-num">137<sup>+</sup></div><div class="stat-label" data-en="Years of Legacy" data-it="Anni di Eredità">Years of Legacy</div></div>
+    <div class="stat fade-up"><div class="stat-num">48<sup>ha</sup></div><div class="stat-label" data-en="Certified Organic Vineyards" data-it="Vigneti Biologici Certificati">Certified Organic Vineyards</div></div>
+    <div class="stat fade-up"><div class="stat-num">23</div><div class="stat-label" data-en="International Awards" data-it="Premi Internazionali">International Awards</div></div>
+    <div class="stat fade-up"><div class="stat-num">5<sup>th</sup></div><div class="stat-label" data-en="Generation of Winemakers" data-it="Generazione di Produttori">Generation of Winemakers</div></div>
+  </section>
+
+  <!-- ===== ABOUT / HERITAGE ===== -->
+  <section id="about" class="section">
+    <div class="about-grid">
+      <div class="about-media fade-in">
+        <img class="main-img" src="images/vineyard-sunset.jpg" alt="Rolling Tuscan vineyards of Tenuta Rossi Vini at golden hour" loading="lazy" />
+        <img class="accent-img" src="images/winemaker-hands.jpg" alt="Winemaker's hands holding freshly harvested Sangiovese grapes" loading="lazy" />
+        <div class="about-badge">
+          <div class="yr">1887</div>
+          <div class="cap" data-en="Five Generations" data-it="Cinque Generazioni">Five Generations</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="script-label">La Nostra Storia</span>
+        <h2 class="gold-text" data-en="A Legacy Written in the Soil of Montalcino" data-it="Un'Eredità Scritta nel Suolo di Montalcino">A Legacy Written in the Soil of Montalcino</h2>
+        <p data-en="In the autumn of 1887, our great-great-grandfather Giovanni Rossi planted the first Sangiovese vines on a sun-washed slope above Montalcino. He believed that great wine is not made — it is <strong>listened to</strong>. Five generations later, we still begin each harvest the same way: by hand, at first light, in silence." data-it="Nell'autunno del 1887, il nostro bis-bisnonno Giovanni Rossi piantò le prime viti di Sangiovese su un pendio baciato dal sole sopra Montalcino. Credeva che il grande vino non si faccia — <strong>si ascolti</strong>. Cinque generazioni dopo, iniziamo ancora ogni vendemmia allo stesso modo: a mano, alle prime luci, in silenzio.">In the autumn of 1887, our great-great-grandfather Giovanni Rossi planted the first Sangiovese vines on a sun-washed slope above Montalcino. He believed that great wine is not made — it is <strong>listened to</strong>. Five generations later, we still begin each harvest the same way: by hand, at first light, in silence.</p>
+        <p data-en="Today Marco Rossi, the fifth generation, tends the same forty-eight hectares his ancestors walked. Nothing is rushed: the grapes ripen slowly, the wine rests in French oak for years, and every bottle leaves the cellar only when it is ready — never a day before." data-it="Oggi Marco Rossi, la quinta generazione, cura gli stessi quarantotto ettari percorsi dai suoi antenati. Nulla è frettoloso: le uve maturano lentamente, il vino riposa in rovere francese per anni, e ogni bottiglia lascia la cantina solo quando è pronta — mai un giorno prima.">Today Marco Rossi, the fifth generation, tends the same forty-eight hectares his ancestors walked. Nothing is rushed: the grapes ripen slowly, the wine rests in French oak for years, and every bottle leaves the cellar only when it is ready — never a day before.</p>
+        <div class="about-sign">Marco Rossi<span data-en="Proprietor & Winemaker" data-it="Proprietario & Enologo">Proprietor &amp; Winemaker</span></div>
+      </div>
+    </div>
+
+    <div class="values">
+      <div class="value-card fade-up">
+        <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v10m0 0a4 4 0 0 1-4-4m4 4a4 4 0 0 0 4-4M7 21h10M9 17h6" stroke-linecap="round"/></svg></div>
+        <h3 data-en="Patience" data-it="Pazienza">Patience</h3>
+        <p data-en="Wine cannot be hurried. Our Riserva rests for six years before release." data-it="Il vino non può essere affrettato. La nostra Riserva riposa sei anni prima dell'uscita.">Wine cannot be hurried. Our Riserva rests for six years before release.</p>
+      </div>
+      <div class="value-card fade-up">
+        <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z" stroke-linejoin="round"/></svg></div>
+        <h3 data-en="Heritage" data-it="Tradizione">Heritage</h3>
+        <p data-en="Five generations, one philosophy: honour the land, respect the vine." data-it="Cinque generazioni, una filosofia: onorare la terra, rispettare la vite.">Five generations, one philosophy: honour the land, respect the vine.</p>
+      </div>
+      <div class="value-card fade-up">
+        <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l2.4 5.4L20 9l-4.2 4 1.1 5.6L12 15.9 7.1 18.6 8.2 13 4 9l5.6-.6L12 3z" stroke-linejoin="round"/></svg></div>
+        <h3 data-en="Craftsmanship" data-it="Artigianato">Craftsmanship</h3>
+        <p data-en="Hand-harvested, basket-pressed, and aged in small French oak casks." data-it="Vendemmia a mano, torchiatura tradizionale, affinamento in piccole botti di rovere francese.">Hand-harvested, basket-pressed, and aged in small French oak casks.</p>
+      </div>
+      <div class="value-card fade-up">
+        <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20h16M6 20V9m4 11V5m4 15v-7m4 7v-5" stroke-linecap="round"/></svg></div>
+        <h3 data-en="Terroir" data-it="Terroir">Terroir</h3>
+        <p data-en="Galestro-rich soils, 400 metres altitude, Mediterranean sea air." data-it="Terreni ricchi di galestro, 400 metri di altitudine, aria del Mediterraneo.">Galestro-rich soils, 400 metres altitude, Mediterranean sea air.</p>
+      </div>
+    </div>
+
+    <!-- Milestone timeline -->
+    <div class="timeline" aria-label="Winery milestones">
+      <div class="tl-item fade-up">
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-content">
+          <div class="tl-year">1887</div>
+          <div class="tl-title" data-en="The First Vines" data-it="Le Prime Viti">The First Vines</div>
+          <p data-en="Giovanni Rossi plants the first Sangiovese on the Montosoli slope, above Montalcino." data-it="Giovanni Rossi pianta i primi Sangiovese sul pendio di Montosoli, sopra Montalcino.">Giovanni Rossi plants the first Sangiovese on the Montosoli slope, above Montalcino.</p>
+        </div>
+      </div>
+      <div class="tl-item fade-up">
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-content">
+          <div class="tl-year">1932</div>
+          <div class="tl-title" data-en="Surviving the War Years" data-it="Gli Anni della Guerra">Surviving the War Years</div>
+          <p data-en="Aunt Elena hides the family's best barrels in the hillside cellar, saving the 1928 vintage." data-it="La zia Elena nasconde le migliori botti nella cantina di collina, salvando la vendemmia 1928.">Aunt Elena hides the family's best barrels in the hillside cellar, saving the 1928 vintage.</p>
+        </div>
+      </div>
+      <div class="tl-item fade-up">
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-content">
+          <div class="tl-year">1968</div>
+          <div class="tl-title" data-en="Brunello Riserva" data-it="Brunello Riserva">Brunello Riserva</div>
+          <p data-en="The first Tenuta Rossi Brunello di Montalcino Riserva is released to collectors." data-it="Viene rilasciata ai collezionisti la prima Brunello di Montalcino Riserva Tenuta Rossi.">The first Tenuta Rossi Brunello di Montalcino Riserva is released to collectors.</p>
+        </div>
+      </div>
+      <div class="tl-item fade-up">
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-content">
+          <div class="tl-year">1999</div>
+          <div class="tl-title" data-en="Organic Conversion" data-it="Conversione Biologica">Organic Conversion</div>
+          <p data-en="The estate begins its conversion to certified organic viticulture — a 7-year commitment." data-it="L'azienda inizia la conversione alla viticoltura biologica certificata — un impegno di 7 anni.">The estate begins its conversion to certified organic viticulture — a 7-year commitment.</p>
+        </div>
+      </div>
+      <div class="tl-item fade-up">
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-content">
+          <div class="tl-year">2015</div>
+          <div class="tl-title" data-en="Tre Bicchieri" data-it="Tre Bicchieri">Tre Bicchieri</div>
+          <p data-en="Gambero Rosso awards Tre Bicchieri to our Barolo Riserva — a first for the estate." data-it="Il Gambero Rosso assegna Tre Bicchieri alla nostra Barolo Riserva — una prima per l'azienda.">Gambero Rosso awards Tre Bicchieri to our Barolo Riserva — a first for the estate.</p>
+        </div>
+      </div>
+      <div class="tl-item fade-up">
+        <div class="tl-dot" aria-hidden="true"></div>
+        <div class="tl-content">
+          <div class="tl-year">2026</div>
+          <div class="tl-title" data-en="The Fifth Generation" data-it="La Quinta Generazione">The Fifth Generation</div>
+          <p data-en="Marco Rossi opens the cellars to guests with the estate's first vineyard tours and wine club." data-it="Marco Rossi apre le cantine agli ospiti con i primi tour in vigna e il wine club dell'azienda.">Marco Rossi opens the cellars to guests with the estate's first vineyard tours and wine club.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WINE OF THE MONTH ===== -->
+  <section id="wotm" class="section">
+    <div class="section-head">
+      <span class="script-label">Selezione del Mese</span>
+      <h2 class="gold-text" data-en="Wine of the Month" data-it="Vino del Mese">Wine of the Month</h2>
+    </div>
+    <div class="wotm-wrap fade-up">
+      <div class="wotm-media">
+        <img src="images/bottle-dark.jpg" alt="Bottle of Brunello di Montalcino Riserva 2018 in the candlelit cellar" loading="lazy" />
+        <div class="wotm-ribbon" data-en="Limited · 240 Bottles" data-it="Limitato · 240 Bottiglie">Limited · 240 Bottles</div>
+      </div>
+      <div class="wotm-body">
+        <span class="script-label" data-en="Riserva d'Eccellenza" data-it="Riserva d'Eccellenza">Riserva d'Eccellenza</span>
+        <h3 data-en="Brunello di Montalcino Riserva 2018" data-it="Brunello di Montalcino Riserva 2018">Brunello di Montalcino Riserva 2018</h3>
+        <div class="wotm-meta" data-en="Tuscany · Sangiovese Grosso · 6 Years in Oak" data-it="Toscana · Sangiovese Grosso · 6 Anni in Rovere">Tuscany · Sangiovese Grosso · 6 Years in Oak</div>
+        <p class="wotm-notes" data-en=""“A perfume of dried cherry, violet and saddle leather. Velvet tannins, a long mineral finish — the 2018 vintage at its most generous.”"" data-it="“Un profumo di amarena, viola e cuoio. Tannini vellutati, finale minerale e lungo — la 2018 nella sua espressione più generosa.”">"A perfume of dried cherry, violet and saddle leather. Velvet tannins, a long mineral finish — the 2018 vintage at its most generous."</p>
+        <div class="wotm-scores">
+          <div class="wotm-score"><div class="val">97</div><div class="lab" data-en="Points" data-it="Punti">Points</div></div>
+          <div class="wotm-score"><div class="val">3</div><div class="lab">Bicchieri</div></div>
+          <div class="wotm-score"><div class="val">18°</div><div class="lab" data-en="Serve At" data-it="Servire A">Serve At</div></div>
+        </div>
+        <div class="wotm-price">
+          <span class="price">€145 <s>€165</s></span>
+          <button class="btn btn-burgundy" onclick="addToCart('brunello-riserva-2018')" data-en="Add to Cart" data-it="Aggiungi al Carrello">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WINE COLLECTION ===== -->
+  <section id="wines" class="section">
+    <div class="section-head">
+      <span class="script-label">La Collezione</span>
+      <h2 class="gold-text" data-en="The Wine Collection" data-it="La Collezione di Vini">The Wine Collection</h2>
+      <p data-en="Six expressions of Italian terroir — from the hills of Montalcino to the slopes of Etna. Every bottle is numbered, signed, and released in limited quantities." data-it="Sei espressioni del terroir italiano — dalle colline di Montalcino ai pendii dell'Etna. Ogni bottiglia è numerata, firmata e rilasciata in quantità limitate.">Six expressions of Italian terroir — from the hills of Montalcino to the slopes of Etna. Every bottle is numbered, signed, and released in limited quantities.</p>
+    </div>
+
+    <div class="filter-bar fade-up" role="group" aria-label="Filter wines">
+      <div class="filter-group">
+        <span class="fg-label" data-en="Type" data-it="Tipo">Type</span>
+        <button class="filter-btn active" data-filter-type="all" data-en="All" data-it="Tutti">All</button>
+        <button class="filter-btn" data-filter-type="red">Red</button>
+        <button class="filter-btn" data-filter-type="white">White</button>
+        <button class="filter-btn" data-filter-type="dessert">Dessert</button>
+      </div>
+      <div class="filter-group">
+        <span class="fg-label" data-en="Region" data-it="Regione">Region</span>
+        <button class="filter-btn active" data-filter-region="all" data-en="All" data-it="Tutte">All</button>
+        <button class="filter-btn" data-filter-region="tuscany">Tuscany</button>
+        <button class="filter-btn" data-filter-region="piedmont">Piedmont</button>
+        <button class="filter-btn" data-filter-region="sicily">Sicily</button>
+      </div>
+      <div class="filter-group">
+        <span class="fg-label" data-en="Vintage" data-it="Annata">Vintage</span>
+        <button class="filter-btn active" data-filter-vintage="all" data-en="All" data-it="Tutte">All</button>
+        <button class="filter-btn" data-filter-vintage="2015">2015</button>
+        <button class="filter-btn" data-filter-vintage="2018">2018</button>
+        <button class="filter-btn" data-filter-vintage="2019">2019</button>
+        <button class="filter-btn" data-filter-vintage="2020">2020</button>
+        <button class="filter-btn" data-filter-vintage="2021">2021</button>
+        <button class="filter-btn" data-filter-vintage="2023">2023</button>
+      </div>
+      <div class="filter-group">
+        <span class="fg-label" data-en="Price" data-it="Prezzo">Price</span>
+        <button class="filter-btn active" data-filter-price="all" data-en="All" data-it="Tutti">All</button>
+        <button class="filter-btn" data-filter-price="under40">&lt; €40</button>
+        <button class="filter-btn" data-filter-price="mid40">&nbsp;€40–70</button>
+        <button class="filter-btn" data-filter-price="over70">&gt; €70</button>
+      </div>
+    </div>
+
+    <div class="wine-slider fade-up">
+      <button class="slider-arrow prev" id="winePrev" aria-label="Previous wines">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="slider-arrow next" id="wineNext" aria-label="Next wines">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="wine-grid" id="wineGrid">
+        <!-- Brunello Riserva -->
+        <article class="wine-card" data-type="red" data-region="tuscany" data-vintage="2018" data-price="over70">
+          <div class="wine-media">
+            <img src="images/bottle-dark.jpg" alt="Brunello di Montalcino Riserva 2018 bottle in cellar light" loading="lazy" />
+            <span class="wine-badge" data-en="Reserve" data-it="Riserva">Reserve</span>
+            <span class="wine-limited" data-en="✦ Only 240 bottles remaining" data-it="✦ Solo 240 bottiglie rimaste">✦ Only 240 bottles remaining</span>
+          </div>
+          <div class="wine-info">
+            <h3 class="wine-name">Brunello di Montalcino Riserva</h3>
+            <div class="wine-meta">2018 · Tuscany · Sangiovese Grosso</div>
+            <p class="wine-notes" data-en="Dried cherry, violet, truffle and leather. Velvet tannins, endless mineral finish." data-it="Amarena, viola, tartufo e cuoio. Tannini vellutati, finale minerale infinito.">Dried cherry, violet, truffle and leather. Velvet tannins, endless mineral finish.</p>
+            <p class="wine-pairing"><b data-en="PAIRS WITH" data-it="SI ABBINA A">Pairs with</b> Bistecca alla Fiorentina · Aged Pecorino</p>
+            <div class="wine-stars" aria-label="Rated 97 points">★★★★★<span class="pts">97 pts · Gambero Rosso</span></div>
+            <div class="wine-foot">
+              <span class="wine-price">€145 <small>/ 750ml</small></span>
+              <button class="add-cart" onclick="addToCart('brunello-riserva-2018')" data-en="Add to Cart" data-it="Aggiungi">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+                <span data-en="Add to Cart" data-it="Aggiungi">Add to Cart</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chianti Classico -->
+        <article class="wine-card" data-type="red" data-region="tuscany" data-vintage="2020" data-price="mid40">
+          <div class="wine-media">
+            <img src="images/cellar-barrels.jpg" alt="Chianti Classico Gran Selezione aging in oak barrels" loading="lazy" />
+            <span class="wine-badge burgundy" data-en="Premium" data-it="Premium">Premium</span>
+          </div>
+          <div class="wine-info">
+            <h3 class="wine-name">Chianti Classico Gran Selezione</h3>
+            <div class="wine-meta">2020 · Tuscany · Sangiovese</div>
+            <p class="wine-notes" data-en="Morello cherry, Tuscan herbs, cocoa. Structured yet refined, a study in balance." data-it="Amarena, erbe toscane, cacao. Strutturato ma raffinato, uno studio sull'equilibrio.">Morello cherry, Tuscan herbs, cocoa. Structured yet refined, a study in balance.</p>
+            <p class="wine-pairing"><b data-en="PAIRS WITH" data-it="SI ABBINA A">Pairs with</b> Roast Suckling Pig · Wild Mushroom Risotto</p>
+            <div class="wine-stars" aria-label="Rated 93 points">★★★★★<span class="pts">93 pts · Decanter</span></div>
+            <div class="wine-foot">
+              <span class="wine-price">€48 <small>/ 750ml</small></span>
+              <button class="add-cart" onclick="addToCart('chianti-gran-selezione-2020')" data-en="Add to Cart" data-it="Aggiungi">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+                <span data-en="Add to Cart" data-it="Aggiungi">Add to Cart</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Barolo -->
+        <article class="wine-card" data-type="red" data-region="piedmont" data-vintage="2019" data-price="over70">
+          <div class="wine-media">
+            <img src="images/bottle-elegant.jpg" alt="Barolo DOCG 2019 bottle and glass on dark background" loading="lazy" />
+            <span class="wine-badge" data-en="Reserve" data-it="Riserva">Reserve</span>
+            <span class="wine-limited" data-en="✦ Only 180 bottles remaining" data-it="✦ Solo 180 bottiglie rimaste">✦ Only 180 bottles remaining</span>
+          </div>
+          <div class="wine-info">
+            <h3 class="wine-name">Barolo DOCG Riserva</h3>
+            <div class="wine-meta">2019 · Piedmont · Nebbiolo</div>
+            <p class="wine-notes" data-en="Rose petal, tar, liquorice and forest floor. Nebbiolo at its most hauntingly elegant." data-it="Petalo di rosa, catrame, liquirizia e sottobosco. Un Nebbiolo di eleganza struggente.">Rose petal, tar, liquorice and forest floor. Nebbiolo at its most hauntingly elegant.</p>
+            <p class="wine-pairing"><b data-en="PAIRS WITH" data-it="SI ABBINA A">Pairs with</b> Braised Short Rib · Truffle Tajarin</p>
+            <div class="wine-stars" aria-label="Rated 96 points">★★★★★<span class="pts">96 pts · Wine Spectator</span></div>
+            <div class="wine-foot">
+              <span class="wine-price">€110 <small>/ 750ml</small></span>
+              <button class="add-cart" onclick="addToCart('barolo-riserva-2019')" data-en="Add to Cart" data-it="Aggiungi">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+                <span data-en="Add to Cart" data-it="Aggiungi">Add to Cart</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Etna Rosso -->
+        <article class="wine-card" data-type="red" data-region="sicily" data-vintage="2021" data-price="mid40">
+          <div class="wine-media">
+            <img src="images/pouring-wine.jpg" alt="Etna Rosso being poured into a glass on an elegant table" loading="lazy" />
+            <span class="wine-badge burgundy" data-en="Premium" data-it="Premium">Premium</span>
+          </div>
+          <div class="wine-info">
+            <h3 class="wine-name">Etna Rosso DOC</h3>
+            <div class="wine-meta">2021 · Sicily · Nerello Mascalese</div>
+            <p class="wine-notes" data-en="Wild strawberry, volcanic ash, pomegranate. Vibrant, saline, impossibly fresh." data-it="Fragolina di bosco, cenere vulcanica, melograno. Vivace, salino, incredibilmente fresco.">Wild strawberry, volcanic ash, pomegranate. Vibrant, saline, impossibly fresh.</p>
+            <p class="wine-pairing"><b data-en="PAIRS WITH" data-it="SI ABBINA A">Pairs with</b> Grilled Swordfish · Caponata</p>
+            <div class="wine-stars" aria-label="Rated 92 points">★★★★<span class="pts">92 pts · James Suckling</span></div>
+            <div class="wine-foot">
+              <span class="wine-price">€42 <small>/ 750ml</small></span>
+              <button class="add-cart" onclick="addToCart('etna-rosso-2021')" data-en="Add to Cart" data-it="Aggiungi">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+                <span data-en="Add to Cart" data-it="Aggiungi">Add to Cart</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Vermentino -->
+        <article class="wine-card" data-type="white" data-region="tuscany" data-vintage="2023" data-price="under40">
+          <div class="wine-media">
+            <img src="images/pouring-crystal.jpg" alt="Vermentino white wine poured into crystal glass" loading="lazy" />
+          </div>
+          <div class="wine-info">
+            <h3 class="wine-name">Vermentino di Toscana</h3>
+            <div class="wine-meta">2023 · Tuscany · Vermentino</div>
+            <p class="wine-notes" data-en="White blossom, lemon zest, sea breeze. Crisp, luminous, made for summer evenings." data-it="Fiori bianchi, scorza di limone, brezza marina. Fresco, luminoso, per le sere d'estate.">White blossom, lemon zest, sea breeze. Crisp, luminous, made for summer evenings.</p>
+            <p class="wine-pairing"><b data-en="PAIRS WITH" data-it="SI ABBINA A">Pairs with</b> Oysters · Burrata &amp; Tomato</p>
+            <div class="wine-stars" aria-label="Rated 90 points">★★★★<span class="pts">90 pts · Luca Maroni</span></div>
+            <div class="wine-foot">
+              <span class="wine-price">€28 <small>/ 750ml</small></span>
+              <button class="add-cart" onclick="addToCart('vermentino-2023')" data-en="Add to Cart" data-it="Aggiungi">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+                <span data-en="Add to Cart" data-it="Aggiungi">Add to Cart</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Vin Santo -->
+        <article class="wine-card" data-type="dessert" data-region="tuscany" data-vintage="2015" data-price="mid40">
+          <div class="wine-media">
+            <img src="images/cellar-candles.jpg" alt="Vin Santo dessert wine aged in the candlelit cellar" loading="lazy" />
+            <span class="wine-badge burgundy" data-en="Limited Edition" data-it="Edizione Limitata">Limited Edition</span>
+            <span class="wine-limited" data-en="✦ Only 120 bottles remaining" data-it="✦ Solo 120 bottiglie rimaste">✦ Only 120 bottles remaining</span>
+          </div>
+          <div class="wine-info">
+            <h3 class="wine-name">Vin Santo del Chianti</h3>
+            <div class="wine-meta">2015 · Tuscany · Trebbiano &amp; Malvasia</div>
+            <p class="wine-notes" data-en="Apricot jam, toasted hazelnut, honeycomb. A meditation wine, five years in caratelli." data-it="Confettura di albicocca, nocciola tostata, favo di miele. Un vino da meditazione, cinque anni nei caratelli.">Apricot jam, toasted hazelnut, honeycomb. A meditation wine, five years in caratelli.</p>
+            <p class="wine-pairing"><b data-en="PAIRS WITH" data-it="SI ABBINA A">Pairs with</b> Cantucci · Gorgonzola Dolce</p>
+            <div class="wine-stars" aria-label="Rated 94 points">★★★★★<span class="pts">94 pts · Bibenda</span></div>
+            <div class="wine-foot">
+              <span class="wine-price">€65 <small>/ 375ml</small></span>
+              <button class="add-cart" onclick="addToCart('vin-santo-2015')" data-en="Add to Cart" data-it="Aggiungi">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+                <span data-en="Add to Cart" data-it="Aggiungi">Add to Cart</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="no-wines" id="noWines" data-en="No wines match your selection." data-it="Nessun vino corrisponde alla selezione.">No wines match your selection.</div>
+  </section>
+
+  <!-- ===== TERROIR ===== -->
+  <section id="terroir" class="section">
+    <div class="terroir-wrap">
+      <div>
+        <span class="script-label">Il Terroir</span>
+        <h2 data-en="Where Terroir Becomes Legend" data-it="Dove il Terroir Diventa Leggenda">Where Terroir Becomes Legend</h2>
+        <p data-en="Montalcino is not merely a place — it is a geology of flavour. Our vines draw from galestro schist and marine fossils, cooled by the Tyrrhenian breeze that climbs the hill each evening. This is why our Sangiovese tastes of crushed rock and wild cherry." data-it="Montalcino non è solo un luogo — è una geologia del sapore. Le nostre viti attingono da galestro e fossili marini, rinfrescate dalla brezza tirrenica che ogni sera risale la collina. Ecco perché il nostro Sangiovese sa di roccia frantumata e ciliegia selvatica.">Montalcino is not merely a place — it is a geology of flavour. Our vines draw from galestro schist and marine fossils, cooled by the Tyrrhenian breeze that climbs the hill each evening. This is why our Sangiovese tastes of crushed rock and wild cherry.</p>
+        <div class="terroir-facts">
+          <div class="terroir-fact"><div class="val">400 m</div><div class="lbl" data-en="Average Altitude" data-it="Altitudine Media">Average Altitude</div></div>
+          <div class="terroir-fact"><div class="val">4,600</div><div class="lbl" data-en="Vines per Hectare" data-it="Viti per Ettaro">Vines per Hectare</div></div>
+          <div class="terroir-fact"><div class="val">18°C</div><div class="lbl" data-en="Day–Night Delta" data-it="Escursione Termica">Day–Night Delta</div></div>
+          <div class="terroir-fact"><div class="val">100%</div><div class="lbl" data-en="Organic Certified" data-it="Biologico Certificato">Organic Certified</div></div>
+        </div>
+      </div>
+      <div>
+        <img src="images/vineyard-cypress.jpg" alt="Vineyard rows framed by cypress trees in golden light" loading="lazy" style="width:100%;height:100%;min-height:380px;object-fit:cover;border:1px solid rgba(200,169,106,0.4);" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VINEYARD & TOURS ===== -->
+  <section id="tours" class="section">
+    <div class="section-head">
+      <span class="script-label">Vieni a Trovarci</span>
+      <h2 data-en="Vineyard & Tours" data-it="Vigneto e Tour">Vineyard &amp; Tours</h2>
+      <p data-en="Walk the rows our great-grandfather planted. Taste from the barrel. Leave with a memory that ages as well as our wine." data-it="Cammina tra i filari piantati dal nostro bisnonno. Assaggia dalla botte. Vai via con un ricordo che invecchia bene quanto il nostro vino.">Walk the rows our great-grandfather planted. Taste from the barrel. Leave with a memory that ages as well as our wine.</p>
+    </div>
+
+    <div class="gallery-slider fade-up" aria-label="Estate gallery">
+      <button class="slider-arrow prev" id="galPrev" aria-label="Previous gallery images">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="slider-arrow next" id="galNext" aria-label="Next gallery images">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="gallery-track" id="galleryTrack">
+        <div class="eg-item"><img src="images/vineyard-sunset.jpg" alt="Estate vineyards at sunset" loading="lazy" /><span class="eg-cap" data-en="The Vineyards" data-it="I Vigneti">The Vineyards</span></div>
+        <div class="eg-item"><img src="images/cellar-barrels.jpg" alt="Barrel ageing cellar" loading="lazy" /><span class="eg-cap" data-en="The Ageing Cellars" data-it="Le Cantine di Affinamento">The Ageing Cellars</span></div>
+        <div class="eg-item"><img src="images/harvest-hands.jpg" alt="Hand harvest of Sangiovese grapes" loading="lazy" /><span class="eg-cap" data-en="The Harvest" data-it="La Vendemmia">The Harvest</span></div>
+        <div class="eg-item"><img src="images/pouring-wine.jpg" alt="Wine tasting in the estate hall" loading="lazy" /><span class="eg-cap" data-en="The Tasting Hall" data-it="La Sala di Degustazione">The Tasting Hall</span></div>
+      </div>
+    </div>
+
+    <div class="tour-grid">
+      <article class="tour-card fade-up">
+        <div class="tour-media"><img src="images/vineyard-cypress.jpg" alt="Vineyard walk experience" loading="lazy" /></div>
+        <div class="tour-body">
+          <h3 data-en="The Vineyard Walk" data-it="La Passeggiata in Vigna">The Vineyard Walk</h3>
+          <div class="tour-meta" data-en="2 Hours · €45 per person" data-it="2 Ore · €45 a persona">2 Hours · €45 per person</div>
+          <p data-en="A gentle walk through the vines with our agronomist — soils, clones, and the rhythm of the seasons." data-it="Una passeggiata tra i filari con il nostro agronomo — terreni, cloni e il ritmo delle stagioni.">A gentle walk through the vines with our agronomist — soils, clones, and the rhythm of the seasons.</p>
+          <div class="tour-includes"><span data-en="Tasting of 3 wines" data-it="Degustazione di 3 vini">Tasting of 3 wines</span><span data-en="Organic Farm Walk" data-it="Passeggiata in Azienda Bio">Organic Farm Walk</span></div>
+          <div class="tour-foot">
+            <span class="tour-price">€45<small data-en="per person" data-it="a persona">per person</small></span>
+            <a href="#contact" class="btn btn-burgundy" data-en="Book" data-it="Prenota">Book</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tour-card featured fade-up" data-feature="Most Requested">
+        <div class="tour-media"><img src="images/cellar-candles.jpg" alt="Candlelit cellar tasting tour" loading="lazy" /></div>
+        <div class="tour-body">
+          <h3 data-en="The Grand Cellar Tasting" data-it="La Grande Degustazione in Cantina">The Grand Cellar Tasting</h3>
+          <div class="tour-meta" data-en="3.5 Hours · €95 per person" data-it="3,5 Ore · €95 a persona">3.5 Hours · €95 per person</div>
+          <p data-en="Descend into the candlelit cellars. Taste the Riserva from the barrel, then a vertical of five vintages." data-it="Scendi nelle cantine illuminate a candela. Assaggia la Riserva dalla botte, poi una verticale di cinque annate.">Descend into the candlelit cellars. Taste the Riserva from the barrel, then a vertical of five vintages.</p>
+          <div class="tour-includes"><span data-en="5-Wine Vertical" data-it="Verticale di 5 Vini">5-Wine Vertical</span><span data-en="Barrel Sampling" data-it="Assaggio dalla Botte">Barrel Sampling</span><span data-en="Cheese Pairing" data-it="Abbinamento Formaggi">Cheese Pairing</span></div>
+          <div class="tour-foot">
+            <span class="tour-price">€95<small data-en="per person" data-it="a persona">per person</small></span>
+            <a href="#contact" class="btn btn-burgundy" data-en="Book" data-it="Prenota">Book</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tour-card fade-up">
+        <div class="tour-media"><img src="images/harvest-hands.jpg" alt="Private harvest experience" loading="lazy" /></div>
+        <div class="tour-body">
+          <h3 data-en="The Private Harvest" data-it="La Vendemmia Privata">The Private Harvest</h3>
+          <div class="tour-meta" data-en="Full Day · €295 per person" data-it="Giornata Intera · €295 a persona">Full Day · €295 per person</div>
+          <p data-en="September only. Pick with the family at dawn, lunch under the oaks, and your own barrel-blend to take home." data-it="Solo a settembre. Raccogli con la famiglia all'alba, pranzo sotto le querce e il tuo taglio da botte da portare a casa.">September only. Pick with the family at dawn, lunch under the oaks, and your own barrel-blend to take home.</p>
+          <div class="tour-includes"><span data-en="By Invitation" data-it="Su Invito">By Invitation</span><span data-en="Tuscan Lunch" data-it="Pranzo Toscano">Tuscan Lunch</span><span data-en="Personal Blend" data-it="Taglio Personale">Personal Blend</span></div>
+          <div class="tour-foot">
+            <span class="tour-price">€295<small data-en="per person" data-it="a persona">per person</small></span>
+            <a href="#contact" class="btn btn-gold" data-en="Enquire" data-it="Richiedi">Enquire</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== JOURNAL ===== -->
+  <section id="journal" class="section">
+    <div class="section-head">
+      <span class="script-label">Il Diario</span>
+      <h2 data-en="The Journal" data-it="Il Diario">The Journal</h2>
+      <p data-en="Notes from the vineyard — harvest reports, winemaking stories, and pairings from our kitchen table." data-it="Note dalla vigna — resoconti di vendemmia, storie di cantina e abbinamenti dalla nostra tavola.">Notes from the vineyard — harvest reports, winemaking stories, and pairings from our kitchen table.</p>
+    </div>
+    <div class="journal-grid">
+      <article class="journal-card fade-up">
+        <div class="journal-media">
+          <img src="images/harvest-bunches.jpg" alt="Hand holding a bunch of ripe Sangiovese grapes" loading="lazy" />
+          <span class="journal-date">14 Oct 2025</span>
+        </div>
+        <div class="journal-body">
+          <span class="journal-cat" data-en="Harvest Report" data-it="Resoconto Vendemmia">Harvest Report</span>
+          <h3 data-en="Vendemmia 2025: The Slowest, Most Beautiful Harvest in a Decade" data-it="Vendemmia 2025: la Vendemmia più Lenta e Bella degli Ultimi Dieci Anni">Vendemmia 2025: The Slowest, Most Beautiful Harvest in a Decade</h3>
+          <p data-en="A cool September gave us forty unhurried days. The Sangiovese arrived at the cellar with perfect acidity and perfume — our winemaker calls it 'a vintage the old men will talk about'." data-it="Un settembre fresco ci ha regalato quaranta giorni senza fretta. Il Sangiovese è arrivato in cantina con acidità e profumo perfetti — il nostro enologo la chiama 'un'annata di cui i vecchi parleranno'.">A cool September gave us forty unhurried days. The Sangiovese arrived at the cellar with perfect acidity and perfume — our winemaker calls it 'a vintage the old men will talk about'.</p>
+          <a href="#journal" class="journal-link" data-en="Read the Report" data-it="Leggi il Resoconto">Read the Report <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
+
+      <article class="journal-card fade-up">
+        <div class="journal-media">
+          <img src="images/cellar-barrels.jpg" alt="Oak barrels in the ageing cellar" loading="lazy" />
+          <span class="journal-date">02 Aug 2026</span>
+        </div>
+        <div class="journal-body">
+          <span class="journal-cat" data-en="Winemaking" data-it="Vinificazione">Winemaking</span>
+          <h3 data-en="Why We Age Our Riserva for Six Years — and Not a Day Less" data-it="Perché Invecchiamo la Nostra Riserva per Sei Anni — e Non un Giorno di Meno">Why We Age Our Riserva for Six Years — and Not a Day Less</h3>
+          <p data-en="Patience is the rarest ingredient in winemaking. Inside our cellars, sixty French barriques hold the 2019 vintage in quiet conversation with time. This is what that waiting does to the wine." data-it="La pazienza è l'ingrediente più raro nella vinificazione. Nelle nostre cantine, sessanta barrique francesi custodiscono la 2019 in silenziosa conversazione con il tempo. Ecco cosa fa quell'attesa al vino.">Patience is the rarest ingredient in winemaking. Inside our cellars, sixty French barriques hold the 2019 vintage in quiet conversation with time. This is what that waiting does to the wine.</p>
+          <a href="#journal" class="journal-link" data-en="Read the Story" data-it="Leggi la Storia">Read the Story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
+
+      <article class="journal-card fade-up">
+        <div class="journal-media">
+          <img src="images/pouring-crystal.jpg" alt="Red wine paired with Tuscan food" loading="lazy" />
+          <span class="journal-date">21 Jun 2026</span>
+        </div>
+        <div class="journal-body">
+          <span class="journal-cat" data-en="Pairings" data-it="Abbinamenti">Pairings</span>
+          <h3 data-en="Autumn at the Table: Five Tuscan Pairings for Our 2020 Chianti" data-it="Autunno a Tavola: Cinque Abbinamenti Toscani per il Nostro Chianti 2020">Autumn at the Table: Five Tuscan Pairings for Our 2020 Chianti</h3>
+          <p data-en="From ribollita to a slow-roasted porchetta, our kitchen's favourite ways to bring the estate to your table — straight from Nonna's handwritten recipe book." data-it="Dalla ribollita alla porchetta lenta, i modi preferiti della nostra cucina per portare l'azienda sulla vostra tavola — direttamente dal ricettario scritto a mano della Nonna.">From ribollita to a slow-roasted porchetta, our kitchen's favourite ways to bring the estate to your table — straight from Nonna's handwritten recipe book.</p>
+          <a href="#journal" class="journal-link" data-en="Read the Pairings" data-it="Leggi gli Abbinamenti">Read the Pairings <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section id="testimonials" class="section">
+    <div class="section-head">
+      <span class="script-label">Dicono di Noi</span>
+      <h2 data-en="In the Words of the Critics" data-it="Nelle Parole dei Critici">In the Words of the Critics</h2>
+    </div>
+    <div class="t-slider fade-up">
+      <button class="slider-arrow prev" id="testPrev" aria-label="Previous testimonial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="slider-arrow next" id="testNext" aria-label="Next testimonial">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="testimonial-track">
+        <figure class="testimonial-card">
+          <div class="t-quote-mark" aria-hidden="true">"</div>
+          <div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote class="t-text" data-en="The 2018 Riserva is a masterpiece of restraint — power held in velvet. Tenuta Rossi belongs in the first rank of Montalcino." data-it="La Riserva 2018 è un capolavoro di misura — potenza avvolta nel velluto. Tenuta Rossi appartiene al primo rango di Montalcino.">The 2018 Riserva is a masterpiece of restraint — power held in velvet. Tenuta Rossi belongs in the first rank of Montalcino.</blockquote>
+          <figcaption>
+            <div class="t-author">Jancis Robinson</div>
+            <div class="t-role">Master of Wine · JancisRobinson.com</div>
+          </figcaption>
+        </figure>
+
+        <figure class="testimonial-card">
+          <div class="t-quote-mark" aria-hidden="true">"</div>
+          <div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote class="t-text" data-en="Marco Rossi doesn't chase fashion. He makes the wine his grandfather would have made — and that is exactly why it is extraordinary." data-it="Marco Rossi non insegue la moda. Fa il vino che avrebbe fatto suo nonno — ed è proprio per questo che è straordinario.">Marco Rossi doesn't chase fashion. He makes the wine his grandfather would have made — and that is exactly why it is extraordinary.</blockquote>
+          <figcaption>
+            <div class="t-author">Antonio Galloni</div>
+            <div class="t-role">Vinous · 96+ pts on the 2019 Barolo</div>
+          </figcaption>
+        </figure>
+
+        <figure class="testimonial-card">
+          <div class="t-quote-mark" aria-hidden="true">"</div>
+          <div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote class="t-text" data-en="The cellar tasting felt less like a tour and more like being welcomed into a family home. Wine, stories, and candlelight." data-it="La degustazione in cantina è sembrata più un invito in una casa di famiglia che un tour. Vino, storie e luce di candela.">The cellar tasting felt less like a tour and more like being welcomed into a family home. Wine, stories, and candlelight.</blockquote>
+          <figcaption>
+            <div class="t-author">Sophie Bertrand</div>
+            <div class="t-role" data-en="Guest · The Grand Cellar Tasting" data-it="Ospite · La Grande Degustazione">Guest · The Grand Cellar Tasting</div>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="t-dots" aria-hidden="true">
+        <button class="active" aria-label="Testimonial 1"></button>
+        <button aria-label="Testimonial 2"></button>
+        <button aria-label="Testimonial 3"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AWARDS ===== -->
+  <section id="awards" class="section">
+    <div class="section-head">
+      <span class="script-label">Riconoscimenti</span>
+      <h2 class="gold-text" data-en="Awards & Accolades" data-it="Premi e Riconoscimenti">Awards &amp; Accolades</h2>
+      <p data-en="Twenty-three international medals across five generations — each one a reminder to remain humble before the vine." data-it="Ventitré medaglie internazionali in cinque generazioni — ognuna un promemoria per restare umili davanti alla vite.">Twenty-three international medals across five generations — each one a reminder to remain humble before the vine.</p>
+    </div>
+    <div class="awards-grid">
+      <div class="award-card fade-up">
+        <div class="award-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 21l5-2.6L17 21l-1.5-7M9 9h6m-3-3v6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Tre Bicchieri</h3>
+        <div class="yr">2025 · Gambero Rosso</div>
+        <p data-en="Barolo Riserva 2019 — 'a wine of rare depth'" data-it="Barolo Riserva 2019 — 'un vino di rara profondità'">Barolo Riserva 2019 — "a wine of rare depth"</p>
+      </div>
+      <div class="award-card fade-up">
+        <div class="award-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z" stroke-linejoin="round"/></svg></div>
+        <h3>Gold Medal</h3>
+        <div class="yr">2025 · Decanter World Wine</div>
+        <p data-en="Brunello di Montalcino Riserva 2018 — 97 pts" data-it="Brunello di Montalcino Riserva 2018 — 97 pt">Brunello di Montalcino Riserva 2018 — 97 pts</p>
+      </div>
+      <div class="award-card fade-up">
+        <div class="award-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Best in Class</h3>
+        <div class="yr">2024 · Concours Mondial</div>
+        <p data-en="Chianti Classico Gran Selezione 2020" data-it="Chianti Classico Gran Selezione 2020">Chianti Classico Gran Selezione 2020</p>
+      </div>
+      <div class="award-card fade-up">
+        <div class="award-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h3>95+ Points</h3>
+        <div class="yr">2026 · Wine Spectator</div>
+        <p data-en="Barolo Riserva 2019 — Top 100 selection" data-it="Barolo Riserva 2019 — selezione Top 100">Barolo Riserva 2019 — Top 100 selection</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WINE CLUB ===== -->
+  <section id="wine-club" class="section">
+    <div class="section-head">
+      <span class="script-label">Il Circolo</span>
+      <h2 data-en="The Wine Club — By Invitation" data-it="Il Wine Club — Su Invito">The Wine Club — By Invitation</h2>
+      <p data-en="Members receive allocations of our most limited wines before they are ever offered publicly." data-it="I soci ricevono assegnazioni dei nostri vini più limitati prima che vengano mai offerti al pubblico.">Members receive allocations of our most limited wines before they are ever offered publicly.</p>
+    </div>
+    <div class="club-grid">
+      <div class="club-card fade-up">
+        <div class="club-name">Amico</div>
+        <div class="club-price">€29<small data-en=" / month" data-it=" / mese"> / month</small></div>
+        <ul class="club-perks">
+          <li data-en="2 bottles per quarter, hand-picked" data-it="2 bottiglie a trimestre, selezionate a mano">2 bottles per quarter, hand-picked</li>
+          <li data-en="10% member discount on all orders" data-it="Sconto soci del 10% su tutti gli ordini">10% member discount on all orders</li>
+          <li data-en="Quarterly tasting notes & recipes" data-it="Note di degustazione e ricette trimestrali">Quarterly tasting notes &amp; recipes</li>
+        </ul>
+        <button class="btn btn-outline-light" onclick="openModal()" data-en="Request Invitation" data-it="Richiedi Invito">Request Invitation</button>
+      </div>
+      <div class="club-card featured fade-up" data-feature="Most Loved">
+        <div class="club-name">Appassionato</div>
+        <div class="club-price">€79<small data-en=" / month" data-it=" / mese"> / month</small></div>
+        <ul class="club-perks">
+          <li data-en="4 bottles per quarter incl. one Riserva" data-it="4 bottiglie a trimestre incl. una Riserva">4 bottles per quarter incl. one Riserva</li>
+          <li data-en="15% member discount & free shipping" data-it="Sconto soci del 15% e spedizione gratuita">15% member discount &amp; free shipping</li>
+          <li data-en="First access to limited releases" data-it="Accesso prioritario alle uscite limitate">First access to limited releases</li>
+          <li data-en="Invitation to the annual Harvest Dinner" data-it="Invito alla Cena di Vendemmia annuale">Invitation to the annual Harvest Dinner</li>
+        </ul>
+        <button class="btn btn-gold" onclick="openModal()" data-en="Request Invitation" data-it="Richiedi Invito">Request Invitation</button>
+      </div>
+      <div class="club-card fade-up">
+        <div class="club-name">Collezionista</div>
+        <div class="club-price">€199<small data-en=" / month" data-it=" / mese"> / month</small></div>
+        <ul class="club-perks">
+          <li data-en="6 bottles per quarter, cellar reserve" data-it="6 bottiglie a trimestre, riserva di cantina">6 bottles per quarter, cellar reserve</li>
+          <li data-en="20% discount & priority allocations" data-it="Sconto del 20% e assegnazioni prioritarie">20% discount &amp; priority allocations</li>
+          <li data-en="Private vertical tastings with Marco" data-it="Degustazioni verticali private con Marco">Private vertical tastings with Marco</li>
+          <li data-en="Personal cellar portfolio & provenance" data-it="Portafoglio cantina personale e provenienza">Personal cellar portfolio &amp; provenance</li>
+        </ul>
+        <button class="btn btn-outline-light" onclick="openModal()" data-en="Request Invitation" data-it="Richiedi Invito">Request Invitation</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section id="newsletter" class="section">
+    <div class="inner-circle fade-up">
+      <span class="script-label">Riservato ai Soci</span>
+      <h2 data-en="Join the Inner Circle" data-it="Entra nel Circolo Interno">Join the Inner Circle</h2>
+      <p data-en="Be first to hear of new releases, barrel tastings, and cellar-door invitations. One letter per month — never more." data-it="Sii il primo a conoscere nuove uscite, assaggi di botte e inviti in cantina. Una lettera al mese — mai di più.">Be first to hear of new releases, barrel tastings, and cellar-door invitations. One letter per month — never more.</p>
+      <form class="newsletter-form" id="newsletterForm" novalidate>
+        <label for="nl-email" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Email address</label>
+        <input type="email" id="nl-email" name="email" placeholder="your@email.com" required aria-required="true" />
+        <button type="submit" class="btn btn-outline" data-en="Sign Up" data-it="Iscriviti">Sign Up</button>
+      </form>
+      <div class="inner-perks">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-en="Exclusive Releases" data-it="Uscite Esclusive">Exclusive Releases</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-en="No Spam, Ever" data-it="Mai Spam">No Spam, Ever</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-en="Unsubscribe Anytime" data-it="Disiscrizione Sempre">Unsubscribe Anytime</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="section">
+    <div class="section-head">
+      <span class="script-label">Contatti</span>
+      <h2 data-en="Visit Us or Order Direct" data-it="Visitaci o Ordina Direttamente">Visit Us or Order Direct</h2>
+      <p data-en="For private orders, wholesale partnerships, or to book a tour — we would love to hear from you." data-it="Per ordini privati, partnership all'ingrosso o per prenotare un tour — saremo lieti di sentirvi.">For private orders, wholesale partnerships, or to book a tour — we would love to hear from you.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3 data-en="The Estate" data-it="La Tenuta">The Estate</h3>
+        <p data-en="Five minutes from the walls of Montalcino, on the Montosoli slope. Visitors are welcome by appointment, every day except Sunday." data-it="A cinque minuti dalle mura di Montalcino, sul pendio di Montosoli. I visitatori sono i benvenuti su appuntamento, tutti i giorni tranne la domenica.">Five minutes from the walls of Montalcino, on the Montosoli slope. Visitors are welcome by appointment, every day except Sunday.</p>
+        <div class="c-block">
+          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <div>
+            <h4 data-en="Address" data-it="Indirizzo">Address</h4>
+            <p>Via del Colle 24, 53024 Montalcino (SI), Toscana, Italia</p>
+          </div>
+        </div>
+        <div class="c-block">
+          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg></div>
+          <div>
+            <h4 data-en="Telephone" data-it="Telefono">Telephone</h4>
+            <a href="tel:+390577848000">+39 0577 848 000</a>
+          </div>
+        </div>
+        <div class="c-block">
+          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6h16v12H4z" stroke-linejoin="round"/><path d="m4 7 8 6 8-6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div>
+            <h4 data-en="Email" data-it="Email">Email</h4>
+            <a href="mailto:orders@tenutarossivini.it">orders@tenutarossivini.it</a>
+          </div>
+        </div>
+        <div class="c-block">
+          <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg></div>
+          <div>
+            <h4 data-en="Cellar Hours" data-it="Orari della Cantina">Cellar Hours</h4>
+            <p data-en="Mon – Sat · 9:00 – 18:00 (tastings by appointment)" data-it="Lun – Sab · 9:00 – 18:00 (degustazioni su appuntamento)">Mon – Sat · 9:00 – 18:00 (tastings by appointment)</p>
+          </div>
+        </div>
+        <div class="social-row" aria-label="Social media">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.5l.5-3h-3V9.2c0-.9.3-1.5 1.6-1.5H16.6V5.1c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8.2v3h2.5v7h2.8z"/></svg></a>
+          <a href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.7 3H21l-7.3 8.3L22.2 21h-6.8l-5.3-6.2L4 21H.8l7.8-8.9L1.5 3h7l4.8 5.7L17.7 3zm-1.2 16h1.9L7.6 4.9H5.6L16.5 19z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="m10.5 9.8 4 2.2-4 2.2z" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="c-name" data-en="Full Name" data-it="Nome Completo">Full Name</label>
+            <input type="text" id="c-name" name="name" required aria-required="true" />
+          </div>
+          <div class="form-group">
+            <label for="c-email" data-en="Email" data-it="Email">Email</label>
+            <input type="email" id="c-email" name="email" required aria-required="true" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="c-type" data-en="I Am Interested In" data-it="Sono Interessato A">I Am Interested In</label>
+            <select id="c-type" name="type">
+              <option data-en="Private Order" data-it="Ordine Privato">Private Order</option>
+              <option data-en="Wholesale / Trade" data-it="All'Ingrosso / Trade">Wholesale / Trade</option>
+              <option data-en="Booking a Tour" data-it="Prenotazione Tour">Booking a Tour</option>
+              <option data-en="Wine Club" data-it="Wine Club">Wine Club</option>
+              <option data-en="Press" data-it="Stampa">Press</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="c-country" data-en="Country" data-it="Paese">Country</label>
+            <input type="text" id="c-country" name="country" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="c-msg" data-en="Your Message" data-it="Il Tuo Messaggio">Your Message</label>
+          <textarea id="c-msg" name="message" required aria-required="true"></textarea>
+        </div>
+        <button type="submit" class="btn btn-burgundy" data-en="Send Enquiry" data-it="Invia Richiesta">Send Enquiry</button>
+        <div class="form-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke-linecap="round"/></svg>
+          <span data-en="Your details are kept private and never shared." data-it="I tuoi dati sono riservati e mai condivisi.">Your details are kept private and never shared.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand-name">TENUTA <em style="color:var(--gold);font-style:normal;">ROSSI</em> VINI</div>
+        <p data-en="Five generations of Tuscan winemaking on the Montosoli slope of Montalcino. Crafted with passion, aged with patience — since 1887." data-it="Cinque generazioni di vinificazione toscana sul pendio di Montosoli a Montalcino. Creata con passione, invecchiata con pazienza — dal 1887.">Five generations of Tuscan winemaking on the Montosoli slope of Montalcino. Crafted with passion, aged with patience — since 1887.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.9" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.5l.5-3h-3V9.2c0-.9.3-1.5 1.6-1.5H16.6V5.1c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8.2v3h2.5v7h2.8z"/></svg></a>
+          <a href="#" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.7 3H21l-7.3 8.3L22.2 21h-6.8l-5.3-6.2L4 21H.8l7.8-8.9L1.5 3h7l4.8 5.7L17.7 3zm-1.2 16h1.9L7.6 4.9H5.6L16.5 19z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="m10.5 9.8 4 2.2-4 2.2z" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Explore" data-it="Esplora">Explore</h4>
+        <ul>
+          <li><a href="#about" data-en="Heritage" data-it="Storia">Heritage</a></li>
+          <li><a href="#wines" data-en="Collection" data-it="Collezione">Collection</a></li>
+          <li><a href="#tours" data-en="Tours" data-it="Tour">Tours</a></li>
+          <li><a href="#journal" data-en="Journal" data-it="Diario">Journal</a></li>
+          <li><a href="#testimonials" data-en="Praise" data-it="Recensioni">Praise</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Account" data-it="Account">Account</h4>
+        <ul>
+          <li><a href="#" onclick="openModal();return false;" data-en="Wine Club" data-it="Wine Club">Wine Club</a></li>
+          <li><a href="#" onclick="openCart();return false;" data-en="My Cart" data-it="Il Mio Carrello">My Cart</a></li>
+          <li><a href="#contact" data-en="Wholesale" data-it="All'Ingrosso">Wholesale</a></li>
+          <li><a href="#newsletter" data-en="Newsletter" data-it="Newsletter">Newsletter</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Contact" data-it="Contatti">Contact</h4>
+        <ul class="footer-contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Via del Colle 24, Montalcino (SI), Italia</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg><a href="tel:+390577848000">+39 0577 848 000</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6h16v12H4z" stroke-linejoin="round"/><path d="m4 7 8 6 8-6" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="mailto:orders@tenutarossivini.it">orders@tenutarossivini.it</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Tenuta Rossi Vini S.r.l. · Montalcino, Toscana · <span data-en="All rights reserved" data-it="Tutti i diritti riservati">All rights reserved</span></span>
+      <div class="pay" aria-label="Accepted payment methods">
+        <span>Visa</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span><span>PayPal</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== WINE CLUB MODAL ===== -->
+  <div class="modal" id="wineClubModal" role="dialog" aria-modal="true" aria-labelledby="clubTitle">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
+      <span class="script-label">Il Circolo</span>
+      <h3 id="clubTitle" data-en="Request Your Invitation" data-it="Richiedi il Tuo Invito">Request Your Invitation</h3>
+      <p data-en="Tell us a little about yourself and we will write back within two working days." data-it="Raccontaci qualcosa di te e ti risponderemo entro due giorni lavorativi.">Tell us a little about yourself and we will write back within two working days.</p>
+      <form id="clubForm" novalidate>
+        <div class="form-group">
+          <label for="club-name" data-en="Full Name" data-it="Nome Completo">Full Name</label>
+          <input type="text" id="club-name" required aria-required="true" />
+        </div>
+        <div class="form-group">
+          <label for="club-email" data-en="Email" data-it="Email">Email</label>
+          <input type="email" id="club-email" required aria-required="true" />
+        </div>
+        <div class="form-group">
+          <label for="club-tier" data-en="Membership Tier" data-it="Livello di Iscrizione">Membership Tier</label>
+          <select id="club-tier">
+            <option>Amico</option>
+            <option selected>Appassionato</option>
+            <option>Collezionista</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="club-msg" data-en="A Note (optional)" data-it="Una Nota (facoltativo)">A Note (optional)</label>
+          <textarea id="club-msg" style="min-height:80px;"></textarea>
+        </div>
+        <button type="submit" class="btn btn-burgundy" style="width:100%;" data-en="Send Request" data-it="Invia Richiesta">Send Request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== CART MODAL ===== -->
+  <div class="modal" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeCart()" aria-label="Close cart">×</button>
+      <span class="script-label">La Bottega</span>
+      <h3 id="cartTitle" data-en="Your Selection" data-it="La Tua Selezione">Your Selection</h3>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-empty" id="cartEmpty" data-en="Your cart is empty — the cellar awaits." data-it="Il tuo carrello è vuoto — la cantina ti aspetta.">Your cart is empty — the cellar awaits.</div>
+      <div class="cart-total">
+        <span data-en="Total" data-it="Totale">Total</span>
+        <span class="amt" id="cartTotal">€0</span>
+      </div>
+      <div class="cart-actions">
+        <button class="btn btn-gold" onclick="openCheckout()" data-en="Secure Checkout" data-it="Checkout Sicuro">Secure Checkout</button>
+        <button class="btn btn-outline" onclick="closeCart()" data-en="Continue Browsing" data-it="Continua la Navigazione">Continue Browsing</button>
+      </div>
+      <div class="secure-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke-linecap="round"/></svg>
+        <span data-en="256-bit encrypted · Secure payments" data-it="Crittografia 256-bit · Pagamenti sicuri">256-bit encrypted · Secure payments</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CHECKOUT MODAL ===== -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeCheckout()" aria-label="Close checkout">×</button>
+      <span class="script-label">Pagamento Sicuro</span>
+      <h3 id="checkoutTitle" data-en="Secure Checkout" data-it="Checkout Sicuro">Secure Checkout</h3>
+      <p data-en="Your order will be confirmed by email within 24 hours. Payment is processed over a 256-bit encrypted connection." data-it="Il tuo ordine sarà confermato via email entro 24 ore. Il pagamento avviene su connessione crittografata a 256 bit.">Your order will be confirmed by email within 24 hours. Payment is processed over a 256-bit encrypted connection.</p>
+      <form id="checkoutForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="co-name" data-en="Full Name" data-it="Nome Completo">Full Name</label>
+            <input type="text" id="co-name" required aria-required="true" />
+          </div>
+          <div class="form-group">
+            <label for="co-email" data-en="Email" data-it="Email">Email</label>
+            <input type="email" id="co-email" required aria-required="true" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="co-address" data-en="Shipping Address" data-it="Indirizzo di Spedizione">Shipping Address</label>
+          <input type="text" id="co-address" required aria-required="true" />
+        </div>
+        <div class="form-group">
+          <label for="co-card" data-en="Card Number" data-it="Numero di Carta">Card Number</label>
+          <input type="text" id="co-card" inputmode="numeric" placeholder="4242 4242 4242 4242" required aria-required="true" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="co-exp" data-en="Expiry" data-it="Scadenza">Expiry</label>
+            <input type="text" id="co-exp" placeholder="MM / YY" required aria-required="true" />
+          </div>
+          <div class="form-group">
+            <label for="co-cvc" data-en="CVC" data-it="CVC">CVC</label>
+            <input type="text" id="co-cvc" inputmode="numeric" placeholder="123" required aria-required="true" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-burgundy" style="width:100%;" data-en="Place Order" data-it="Effettua Ordine">Place Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== ORDER SUCCESS MODAL ===== -->
+  <div class="modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeSuccess()" aria-label="Close">×</button>
+      <div class="modal-success">
+        <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <span class="script-label">Grazie</span>
+        <h3 id="successTitle" data-en="Order Received" data-it="Ordine Ricevuto">Order Received</h3>
+        <p data-en="Thank you — your order has been placed. A confirmation is on its way to your inbox, and your wine will be dispatched within 48 hours." data-it="Grazie — il tuo ordine è stato effettuato. Una conferma sta arrivando nella tua casella di posta e il tuo vino sarà spedito entro 48 ore.">Thank you — your order has been placed. A confirmation is on its way to your inbox, and your wine will be dispatched within 48 hours.</p>
+        <button class="btn btn-gold" onclick="closeSuccess()" data-en="Continue Browsing" data-it="Continua la Navigazione">Continue Browsing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LIGHTBOX (click-to-zoom) ===== -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button class="lb-close" id="lbClose" aria-label="Close preview">×</button>
+    <img id="lbImg" src="" alt="Enlarged wine image" />
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button id="toTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <script>
+  'use strict';
+
+  // ===== LANGUAGE SWITCHER =====
+  let currentLang = 'en';
+  function setLanguage(lang) {
+    currentLang = lang;
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-en]').forEach(function (el) {
+      const text = el.getAttribute('data-' + lang);
+      if (text) el.textContent = text;
+    });
+    document.querySelectorAll('.lang-btn').forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
+  }
+  document.querySelectorAll('.lang-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () { setLanguage(btn.getAttribute('data-lang')); });
+  });
+
+  // ===== LOADING SCREEN =====
+  document.documentElement.classList.remove('no-js');
+  document.documentElement.classList.add('js');
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      document.getElementById('loader').classList.add('hidden');
+      document.getElementById('hero').classList.add('loaded');
+    }, 450);
+  });
+  // Fallback: if 'load' already fired (cached), ensure visibility
+  if (document.readyState === 'complete') {
+    document.getElementById('loader').classList.add('hidden');
+    document.getElementById('hero').classList.add('loaded');
+  }
+
+  // ===== NAVBAR SCROLL =====
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', function () {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ===== HAMBURGER =====
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  function toggleMenu(open) {
+    navLinks.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    const spans = hamburger.querySelectorAll('span');
+    spans[0].style.transform = open ? 'rotate(45deg) translate(5px, 5px)' : '';
+    spans[1].style.opacity = open ? '0' : '';
+    spans[2].style.transform = open ? 'rotate(-45deg) translate(5px, -5px)' : '';
+  }
+  hamburger.addEventListener('click', function () {
+    toggleMenu(!navLinks.classList.contains('open'));
+  });
+  navLinks.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () { toggleMenu(false); });
+  });
+
+  // ===== SMOOTH SCROLL OFFSET =====
+  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+    anchor.addEventListener('click', function (e) {
+      const href = this.getAttribute('href');
+      if (href.length < 2) return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 74;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ===== BACK TO TOP =====
+  document.getElementById('toTop').addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ===== SCROLL ANIMATIONS =====
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up, .fade-in').forEach(function (el) { observer.observe(el); });
+
+  // ===== WINE FILTERS =====
+  const filters = { type: 'all', region: 'all', vintage: 'all', price: 'all' };
+  document.querySelectorAll('.filter-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const group = btn.parentElement;
+      group.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      ['type', 'region', 'vintage', 'price'].forEach(function (key) {
+        const val = btn.getAttribute('data-filter-' + key);
+        if (val) filters[key] = val;
+      });
+      applyFilters();
+    });
+  });
+  function applyFilters() {
+    let visible = 0;
+    document.querySelectorAll('.wine-card').forEach(function (card) {
+      const match =
+        (filters.type === 'all' || card.getAttribute('data-type') === filters.type) &&
+        (filters.region === 'all' || card.getAttribute('data-region') === filters.region) &&
+        (filters.vintage === 'all' || card.getAttribute('data-vintage') === filters.vintage) &&
+        (filters.price === 'all' || card.getAttribute('data-price') === filters.price);
+      card.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+    document.getElementById('noWines').style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  // ===== CART =====
+  const CATALOGUE = {
+    'brunello-riserva-2018': { name: 'Brunello di Montalcino Riserva 2018', price: 145, img: 'images/bottle-dark.jpg' },
+    'chianti-gran-selezione-2020': { name: 'Chianti Classico Gran Selezione 2020', price: 48, img: 'images/cellar-barrels.jpg' },
+    'barolo-riserva-2019': { name: 'Barolo DOCG Riserva 2019', price: 110, img: 'images/bottle-elegant.jpg' },
+    'etna-rosso-2021': { name: 'Etna Rosso DOC 2021', price: 42, img: 'images/pouring-wine.jpg' },
+    'vermentino-2023': { name: 'Vermentino di Toscana 2023', price: 28, img: 'images/pouring-crystal.jpg' },
+    'vin-santo-2015': { name: 'Vin Santo del Chianti 2015', price: 65, img: 'images/cellar-candles.jpg' }
+  };
+  let cart = {};
+  function addToCart(id) {
+    if (!CATALOGUE[id]) return;
+    cart[id] = (cart[id] || 0) + 1;
+    renderCart();
+    showToast(currentLang === 'it' ? '✓ Aggiunto al carrello' : '✓ Added to cart');
+  }
+  function changeQty(id, delta) {
+    if (!cart[id]) return;
+    cart[id] += delta;
+    if (cart[id] <= 0) delete cart[id];
+    renderCart();
+  }
+  function renderCart() {
+    const items = document.getElementById('cartItems');
+    const empty = document.getElementById('cartEmpty');
+    const totalEl = document.getElementById('cartTotal');
+    const ids = Object.keys(cart);
+    items.innerHTML = '';
+    let total = 0, count = 0;
+    ids.forEach(function (id) {
+      const qty = cart[id];
+      const item = CATALOGUE[id];
+      total += item.price * qty;
+      count += qty;
+      const div = document.createElement('div');
+      div.className = 'cart-item';
+      div.innerHTML =
+        '<img src="' + item.img + '" alt="' + item.name + '" />' +
+        '<div>' +
+          '<div class="ci-name">' + item.name + '</div>' +
+          '<div class="ci-meta">' + (currentLang === 'it' ? 'Bottiglia 750ml' : '750ml bottle') + '</div>' +
+          '<div class="ci-qty">' +
+            '<button type="button" onclick="changeQty(\'' + id + '\',-1)" aria-label="Decrease quantity">−</button>' +
+            '<span class="q">' + qty + '</span>' +
+            '<button type="button" onclick="changeQty(\'' + id + '\',1)" aria-label="Increase quantity">+</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ci-right">' +
+          '<div class="ci-price">€' + (item.price * qty).toFixed(0) + '</div>' +
+          '<button type="button" class="ci-remove" onclick="changeQty(\'' + id + '\',-99)">' + (currentLang === 'it' ? 'Rimuovi' : 'Remove') + '</button>' +
+        '</div>';
+      items.appendChild(div);
+    });
+    empty.style.display = count === 0 ? 'block' : 'none';
+    totalEl.textContent = '€' + total.toFixed(0);
+    document.getElementById('cartCount').textContent = count;
+  }
+  function openCart() {
+    renderCart();
+    document.getElementById('cartModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCart() {
+    document.getElementById('cartModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function openCheckout() {
+    if (Object.keys(cart).length === 0) {
+      showToast(currentLang === 'it' ? 'Il carrello è vuoto' : 'Your cart is empty');
+      return;
+    }
+    document.getElementById('cartModal').classList.remove('open');
+    document.getElementById('checkoutModal').classList.add('open');
+  }
+  function closeCheckout() { document.getElementById('checkoutModal').classList.remove('open'); }
+  function closeSuccess() {
+    document.getElementById('successModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('cartBtn').addEventListener('click', openCart);
+  document.getElementById('cartModal').addEventListener('click', function (e) { if (e.target === this) closeCart(); });
+  document.getElementById('checkoutModal').addEventListener('click', function (e) { if (e.target === this) closeCheckout(); });
+  document.getElementById('successModal').addEventListener('click', function (e) { if (e.target === this) closeSuccess(); });
+
+  // ===== TOAST =====
+  let toastTimer;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  // ===== WINE CLUB MODAL =====
+  function openModal() {
+    document.getElementById('wineClubModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('wineClubModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('wineClubModal').addEventListener('click', function (e) {
+    if (e.target === this) closeModal();
+  });
+
+  // ===== ESCAPE CLOSES MODALS =====
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeModal(); closeCart(); closeCheckout(); closeSuccess();
+    }
+  });
+
+  // ===== FORM HANDLERS =====
+  function handleSubmit(e, key) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    const original = btn.innerHTML;
+    const ok = currentLang === 'it' ? '✓ Inviato' : '✓ Sent';
+    btn.innerHTML = ok;
+    btn.style.background = 'var(--gold)';
+    btn.style.color = 'var(--charcoal)';
+    btn.disabled = true;
+    setTimeout(function () {
+      btn.innerHTML = original;
+      btn.style.background = '';
+      btn.style.color = '';
+      btn.disabled = false;
+      if (key === 'newsletter') e.target.reset();
+      if (key === 'club') closeModal();
+      if (key === 'checkout') {
+        cart = {};
+        renderCart();
+        closeCheckout();
+        document.getElementById('successModal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      if (key === 'contact') e.target.reset();
+    }, 1400);
+  }
+  document.getElementById('newsletterForm').addEventListener('submit', function (e) { handleSubmit(e, 'newsletter'); });
+  document.getElementById('contactForm').addEventListener('submit', function (e) { handleSubmit(e, 'contact'); });
+  document.getElementById('clubForm').addEventListener('submit', function (e) { handleSubmit(e, 'club'); });
+  document.getElementById('checkoutForm').addEventListener('submit', function (e) { handleSubmit(e, 'checkout'); });
+
+  // ===== WINE CAROUSEL (left/right arrows + swipe) =====
+  function slideTrack(trackId, dir) {
+    const track = document.getElementById(trackId);
+    if (!track) return;
+    const card = track.querySelector('.wine-card, .eg-item, .testimonial-card') || track.firstElementChild;
+    const step = card ? (card.offsetWidth + 24) : 320;
+    track.scrollBy({ left: dir * step, behavior: 'smooth' });
+  }
+  ['winePrev', 'wineNext'].forEach(function (id) {
+    const btn = document.getElementById(id);
+    if (btn) btn.addEventListener('click', function () {
+      slideTrack('wineGrid', id === 'winePrev' ? -1 : 1);
+    });
+  });
+  ['galPrev', 'galNext'].forEach(function (id) {
+    const btn = document.getElementById(id);
+    if (btn) btn.addEventListener('click', function () {
+      slideTrack('galleryTrack', id === 'galPrev' ? -1 : 1);
+    });
+  });
+
+  // ===== TESTIMONIALS SLIDER (auto-advance + dots) =====
+  (function () {
+    const track = document.querySelector('.testimonial-track');
+    if (!track) return;
+    const dots = document.querySelectorAll('.t-dots button');
+    let idx = 0, timer = null;
+    function go(i) {
+      const total = track.children.length;
+      idx = (i + total) % total;
+      track.scrollTo({ left: idx * track.clientWidth, behavior: 'smooth' });
+      dots.forEach(function (d, k) { d.classList.toggle('active', k === idx); });
+    }
+    function next() { go(idx + 1); }
+    function prev() { go(idx - 1); }
+    function restart() { clearInterval(timer); timer = setInterval(next, 6000); }
+    document.getElementById('testNext').addEventListener('click', function () { next(); restart(); });
+    document.getElementById('testPrev').addEventListener('click', function () { prev(); restart(); });
+    dots.forEach(function (d, k) {
+      d.addEventListener('click', function () { go(k); restart(); });
+    });
+    track.addEventListener('scroll', function () {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i !== idx && !isNaN(i) && i >= 0 && i < dots.length) { idx = i; dots.forEach(function (d, k) { d.classList.toggle('active', k === idx); }); }
+    });
+    restart();
+  })();
+
+  // ===== LIGHTBOX (click-to-zoom on product images) =====
+  (function () {
+    const lb = document.getElementById('lightbox');
+    const img = document.getElementById('lbImg');
+    function open(src, alt) {
+      img.src = src; img.alt = alt || 'Enlarged image';
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function close() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.wine-media img').forEach(function (im) {
+      im.addEventListener('click', function (e) {
+        e.stopPropagation();
+        open(im.getAttribute('src'), im.getAttribute('alt'));
+      });
+    });
+    document.getElementById('lbClose').addEventListener('click', close);
+    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+
+  // ===== PARALLAX HERO (Ken Burns runs via CSS animation) =====
+  window.addEventListener('scroll', function () {
+    const hero = document.getElementById('hero');
+    const bg = hero.querySelector('.hero-bg');
+    if (bg && window.scrollY < window.innerHeight && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      bg.style.setProperty('animation-play-state', 'paused');
+      bg.style.transform = 'translateY(' + (window.scrollY * 0.24) + 'px)';
+    }
+    document.getElementById('toTop').classList.toggle('show', window.scrollY > 700);
+  });
+  </script>
+</body>
+</html>
